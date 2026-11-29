@@ -1,5 +1,5 @@
 {
- "updated": "2026-W47",
+ "updated": "2026-W48",
  "items": [
   {
    "id": "2026-W40-1",
@@ -241,6 +241,19 @@
    "why_killed": "The combination of a weak signal (small-gap regime) and the engine's binding constraint of high trading costs (especially magnified by the D1 bar rollover) makes this idea highly likely to fail."
   },
   {
+   "id": "2026-W48-7",
+   "week": "2026-W48",
+   "status": "killed",
+   "title": "Anomalous front propagation in many-body quantum transport with memory-dependent resetting",
+   "field": "physics",
+   "source": "arXiv:2611.32961v1",
+   "url": "http://arxiv.org/abs/2611.32961v1",
+   "hypothesis": "For cryptocurrencies (ETHUSD, ADAUSD, BCHUSD, LTCUSD), the extreme-value statistics of the maximum daily closing price observed over rolling windows of length 'T' will exhibit a Gaussian distribution, and the standard deviation of these maximums will scale with 'sqrt(ln T)'. This outcome would suggest that the price dynamics of these instruments are analogous to systems undergoing memory-dependent resetting, contrasting with the Tracy-Widom distribution and T^(1/3) scaling predicted for ballistic transport.",
+   "test": "For each of ETHUSD, ADAUSD, BCHUSD, and LTCUSD, use daily closing prices from 2017 to 2026. For a range of rolling window lengths 'T' (e.g., 30, 60, 90, 180, 360, 720 days), calculate the maximum daily closing price ('X_max_window') for every possible window in the historical data. Standardize these 'X_max_window' values by subtracting their mean and dividing by their standard deviation for each 'T'. Perform goodness-of-fit tests (e.g., Shapiro-Wilk for normality, or Kolmogorov-Smirnov against theoretical Gaussian and Tracy-Widom distributions) on the standardized values. Separately, plot the standard deviation of 'X_max_window' against 'T' on a log-log scale to check for power-law scaling (H0: T^(1/3)) and against 'ln T' on a log-linear scale to check for logarithmic scaling (H1: sqrt(ln T)). The test fails if Tracy-Widom provides a significantly better fit or if the standard deviation scales as T^(1/3).",
+   "priority": 2.67,
+   "why_killed": "The proposal is a purely statistical diagnostic test and does not constitute a tradeable strategy, which is the core focus of this trading engine's research."
+  },
+  {
    "id": "2026-W45-3",
    "week": "2026-W45",
    "status": "killed",
@@ -449,6 +462,19 @@
    "why_killed": "The account cannot implement a continuous band (positions are 0 or \u00b11 minimum lots). The cost-killed signals already failed their holdout at exchange-futures costs, and that cheaper cost structure is a stronger rescue than a band. The paper's cost model also omits financing, which is the dominant cost here. A pass could not be traded, and a fail is already predicted by existing results."
   },
   {
+   "id": "2026-W48-6",
+   "week": "2026-W48",
+   "status": "killed",
+   "title": "A functional Breuer-Major theorem under finite variance, with application to the $R/S$ test for long memory",
+   "field": "mathematics",
+   "source": "arXiv:2611.26793v1",
+   "url": "http://arxiv.org/abs/2611.26793v1",
+   "hypothesis": "For daily absolute log-returns of ETHUSD or AUDCAD, the modified R/S test $T(n, \\hat{q}_W)$ will correctly identify short-range dependence (H0) in synthetic SRD data at a 5% nominal level (empirical size $\\leq$ 7%) and long-range dependence (H1) in synthetic LRD data with an empirical power of at least 50%.",
+   "test": "Compute daily absolute log-returns for ETHUSD and AUDCAD using D1 broker bars from their full available history. For the test, implement the modified R/S statistic $T(n,q)$ as defined in Theorem 2, and the data-driven truncation parameter $\\hat{q}_W$ as defined in Proposition 2, using a Whittle estimator for an ARFIMA(1,d,0) model to estimate $d$. The critical value for a one-sided test (reject H0 if $T > 1.747$) is from Table 1 of the paper. \n\n1.  **Size Evaluation:** Generate 10,000 synthetic short-range dependent (SRD) time series (e.g., AR(1) processes with varying $\\phi$, or i.i.d. Gaussian sequences, similar to models M3 and M5 in the paper) of the same length as the market data. Apply the $T(n, \\hat{q}_W)$ test to each series and record the proportion of rejections. The test fails if this empirical size significantly exceeds 7% (e.g., >10%).\n2.  **Power Evaluation:** Generate 10,000 synthetic long-range dependent (LRD) time series (e.g., ARFIMA(0,d,0) processes with $d>0$, similar to model M3 in the paper) of the same length as the market data. Apply the $T(n, \\hat{q}_W)$ test to each series and record the proportion of rejections. The test fails if this empirical power is below 50%.\n3.  **Market Data Application:** Apply the $T(n, \\hat{q}_W)$ test to the actual ETHUSD and AUDCAD absolute log-returns. The test fails if the results for market data are inconsistent with other established long-memory tests (e.g., GPH, wavelet) or if the test exhibits a strong, unexplainable bias (e.g., always rejecting H0 regardless of known market conditions). This test can be run entirely on historical data.",
+   "priority": 0.67,
+   "why_killed": "The idea is a statistical diagnostic without a direct link to a tradeable strategy that addresses the engine's binding constraint of trading costs. The engine's history suggests that properties like long memory (trend) have not translated into sustainable profitability after costs."
+  },
+  {
    "id": "regime-trend-3",
    "week": "regime-trend",
    "status": "killed",
@@ -527,6 +553,32 @@
    "why_killed": "No positive expected-return input exists on this engine, and the mechanism needs a many-asset, fractionally rebalanced book under quadratic impact costs. The account has none of these (2 positions max, 0.01-lot steps, proportional spread plus swap costs), so there is nothing to test."
   },
   {
+   "id": "2026-W48-3",
+   "week": "2026-W48",
+   "status": "killed",
+   "title": "A Fused Gaussian Process Bandit Framework for Multi-Fidelity Bayesian Optimization",
+   "field": "computer science",
+   "source": "arXiv:2611.32092v2",
+   "url": "http://arxiv.org/abs/2611.32092v2",
+   "hypothesis": "Applying the FGP-UCB framework to optimize the `lookback_period` (range 10 to 60 days) and `exit_threshold` (range 0.5 to 2.0 ATR) parameters of a simple trend-following strategy on ETHUSD will yield a strategy that achieves a net-of-cost Sharpe ratio greater than 0.20 on ETHUSD over the out-of-sample period of 2023-2026.",
+   "test": "Define the search space for `lookback_period` (e.g., 10 to 60 days, integer steps) and `exit_threshold` (e.g., 0.5 to 2.0 ATR, 0.1 steps). Implement the FGP-UCB algorithm. Define the low-fidelity function as a backtest of the trend-following strategy on ETHUSD D1 bars from 2014-2022, using a fixed spread cost of $3/ETH, returning the Sharpe ratio. Define the high-fidelity function as a backtest of the same strategy on ETHUSD D1 bars from 2014-2022, using full measured costs (spread, commission, financing for shorts/longs), returning the Sharpe ratio. Run FGP-UCB for a fixed budget of 500 low-fidelity equivalent evaluations (e.g., 1 high-fidelity evaluation costs 10 low-fidelity evaluations). The algorithm will recommend an optimal parameter set. Backtest the strategy with these recommended parameters on ETHUSD D1 bars from 2023-2026, using full measured costs. The null hypothesis is that the resulting strategy's Sharpe ratio on the 2023-2026 out-of-sample period is not greater than 0.20, or it fails to pass the P1 audit criteria (beating 99th percentile of random-sign nulls, surviving doubled costs, most years positive). This test can be run entirely on historical data.",
+   "priority": 0.5,
+   "why_killed": "The hypothesis is already contradicted by an experiment we ran (Audit A01)."
+  },
+  {
+   "id": "2026-W48-5",
+   "week": "2026-W48",
+   "status": "killed",
+   "title": "A branching construction for nonlinear Hawkes processes - Application to a case of infinite inhibition",
+   "field": "mathematics",
+   "source": "arXiv:2611.34589v1",
+   "url": "http://arxiv.org/abs/2611.34589v1",
+   "hypothesis": "For ETHUSD, ADAUSD, BCHUSD, LTCUSD, AUDCAD, AUDNZD, EURCAD, EURGBP, and USDSGD, if an 'event' is defined as a daily absolute log return exceeding a threshold 'k' (e.g., the median absolute daily log return for that instrument), and an immediate inhibitory period of \u03b5 trading days (e.g., 5 trading days) is applied (meaning only one event is counted within any \u03b5-day window), then the cumulative number of such filtered events (N^1_t) will grow linearly with time (t), such that the ratio N^1_t / t converges to a positive constant within the bounds [1/(\u03b5 + 1/\u03bc), 1/\u03b5], where \u03bc is the immigration rate (rate of events not caused by past events).",
+   "test": "1. **Data**: D1 broker bars for ETHUSD, ADAUSD, BCHUSD, LTCUSD, AUDCAD, AUDNZD, EURCAD, EURGBP, USDSGD from 2014 to present. 2. **Procedure**: For each instrument, calculate daily log returns. Determine the threshold 'k' as the median absolute daily log return over the entire history. Set the inhibition period '\u03b5' to 5 trading days. Construct the time series N^1_t by counting events: an event is recorded on day 'd' if the absolute log return on day 'd' exceeds 'k', and no event was recorded in the preceding \u03b5-1 days. If an event is recorded on day 'd', no further events can be recorded until day 'd + \u03b5'. Calculate the ratio N^1_t / t for all 't' (number of trading days) from 100 days to the end of the historical data. 3. **Null Hypothesis**: The ratio N^1_t / t does not converge to a positive constant, or exhibits significant non-linear growth (e.g., exponential growth or decline, or persistent oscillations). 4. **Failure Criteria**: If a statistical test (e.g., regression of N^1_t on t, or analysis of the stability of N^1_t / t) rejects the linear growth hypothesis with a p-value < 0.01, or if the empirical ratio N^1_t / t falls consistently outside the theoretically predicted bounds [1/(\u03b5 + 1/\u03bc), 1/\u03b5] for an estimated \u03bc. 5. **Historical Test**: This test can be run entirely on historical data before any live trading slots are allocated.",
+   "priority": 0.5,
+   "why_killed": "The hypothesis, even if true, does not provide a tradeable edge or a basis for a trading strategy for the engine."
+  },
+  {
    "id": "crypto-funding-8",
    "week": "crypto-funding",
    "status": "killed",
@@ -538,6 +590,19 @@
    "test": "Not applicable, as the primary variable required for testing (the sentiment index) is unavailable and its construction is beyond the engine's current data acquisition and processing capabilities.",
    "priority": 0.4,
    "why_killed": "The engine cannot test the specific hypothesis presented in this paper because it lacks the capability to construct or acquire a 'sentiment index based on news stories' for macroeconomic announcements. Without this sentiment index, the core variable linking macroeconomic news to Bitcoin returns, as described in the paper, cannot be observed or replicated by the engine."
+  },
+  {
+   "id": "2026-W48-2",
+   "week": "2026-W48",
+   "status": "killed",
+   "title": "A Dimension-Free Bound on the FDR of the Benjamini-Hochberg Procedure under Slowly Decaying Gaussian Correlations",
+   "field": "mathematics",
+   "source": "arXiv:2611.32898v1",
+   "url": "http://arxiv.org/abs/2611.32898v1",
+   "hypothesis": "When screening a large number of candidate trading rules from a structured family (e.g., all hourly intraday windows on a set of instruments, ordered by instrument then by start/end hour), if the t-statistics of their historical daily returns exhibit slowly decaying Gaussian correlations (specifically, where the absolute correlation between rule `i` and rule `j` decays at least as fast as `C * log^(-(1+epsilon))(|i-j|+e)` for `epsilon > 0`), then applying the Benjamini-Hochberg procedure to the one-sided p-values of these t-statistics at a nominal level `alpha=0.1` will result in an empirical False Discovery Rate that is approximately `0.1` and does not increase with the total number of rules `m`.",
+   "test": "This test will re-evaluate a past screening experiment involving a large number of rules. 1. Identify a large set of candidate rules: Use the 28,728 intraday rules from E13 (7 FX majors, 2014-2022 data). 2. Order the rules: Create an arbitrary but fixed ordering for these rules (e.g., alphabetically by instrument, then by start hour, then by end hour). This defines `|i-j|`. 3. Calculate daily return series: For each of the 28,728 rules, compute its daily return series over the 2014-2022 period. 4. Estimate correlation matrix: Compute the `28728 x 28728` correlation matrix `Sigma` of these daily return series. 5. Check correlation decay condition: Analyze the estimated `Sigma`. For each lag `k = |i-j|`, find the maximum absolute correlation `max_{|i-j|=k} |Sigma_ij|`. Plot this maximum against `k`. Verify if this decay approximately follows `C * log^(-(1+epsilon))(k+e)` for some `epsilon > 0` and `C > 0`. If this condition is not met, the test stops, and the hypothesis is not applicable. 6. Simulate global null: Generate 20,000 independent `m`-dimensional Gaussian random vectors `T_sim`, where `m=28,728`. Each `T_sim` is drawn from `N(0, Sigma_estimated)`, where `Sigma_estimated` is the correlation matrix of daily returns computed in step 4. 7. Compute p-values: For each element `T_sim_i` in each simulated vector, calculate a one-sided p-value `P_i = 1 - Phi(T_sim_i)`. 8. Apply Benjamini-Hochberg: For each of the 20,000 sets of p-values, apply the BH procedure at a nominal level `alpha = 0.1`. Record `R`, the number of rejections. 9. Calculate empirical FDR: The empirical FDR is the proportion of the 20,000 simulations where `R > 0` (since all simulated hypotheses are true nulls, `pi_0=1`). 10. Evaluate: Compare the calculated empirical FDR to `alpha=0.1`. The null hypothesis is that the empirical FDR will be significantly different from `0.1`.",
+   "priority": 0.4,
+   "why_killed": "The proposed test, while statistically interesting, does not contribute to the engine's goal of finding profitable trading strategies. The strategies it would screen (from E13) have already been shown to be unprofitable after costs, making the validation of the screening method on this specific set of strategies an academic exercise with no practical value for generating returns."
   },
   {
    "id": "crypto-funding-4",
@@ -577,6 +642,19 @@
    "test": "1. Data: Use daily close prices for ETHUSD from IC Markets, converting them into a binary sequence representing positive (1) or negative/zero (0) close-to-close returns. 2. Model Training: Train an HMM (e.g., with 2 to 4 hidden states, similar to the paper's 'Four hidden rainfall states') on this binary sequence for ETHUSD. 3. State Characterization: For each identified hidden state, calculate the conditional probability of a positive return. Verify if at least two states have statistically significantly different conditional probabilities of positive returns. 4. Trading Strategy Simulation: Simulate a trading strategy: at the close of each day, infer the most likely hidden state using the HMM. If the inferred state's historical conditional probability of a positive return is above 50% (or above the overall average positive return probability), take a long position for the next day. If it's below 50% (or below average), take a short position. Close the position at the next day's close. 5. Cost Application: Apply typical trading costs for ETHUSD (spread, overnight swap for D1 holding) to the simulated trades. 6. Null Hypothesis: The net profit after costs of the HMM-based trading strategy is not statistically significantly better than zero, nor does it beat a random-sign trading strategy (where long/short positions are chosen randomly each day) at the 99th percentile, over the same historical period. 7. Failure Criteria: The test fails if the HMM-based strategy does not achieve a positive net profit after costs, or if its performance (e.g., Sharpe ratio) does not significantly outperform the random-sign null. 8. Run on history: This test can be run entirely on historical data before live trading.",
    "priority": 0.33,
    "why_killed": "The overnight financing charge for ETHUSD CFD is explicitly stated as 'large' and 'the biggest cost for anything held overnight'. A strategy that mandates holding positions overnight on a crypto CFD for daily directional bets is fundamentally incompatible with the account's cost structure and the engine's measured facts."
+  },
+  {
+   "id": "2026-W48-8",
+   "week": "2026-W48",
+   "status": "killed",
+   "title": "BGPNP: A Non-Euclidean Gradient Projection Newton Pursuit Method for Sparsity-Constrained Optimization",
+   "field": "applied and numerical mathematics",
+   "source": "arXiv:2611.33802v1",
+   "url": "http://arxiv.org/abs/2611.33802v1",
+   "hypothesis": "A portfolio of two instruments, selected monthly from the engine's 64 available instruments using the BGPNP algorithm to minimize the historical 20-day variance of portfolio returns (with the Bregman kernel h_beta(x) where beta=0.05), will achieve a higher Sharpe ratio after trading costs than a portfolio of two instruments selected by a standard Euclidean minimum variance optimization (equivalent to BGPNP with beta=0), or a random selection of two instruments.",
+   "test": "Data: Daily D1 bars (open, high, low, close) for all 64 instruments from 2014 to present. Null: The Sharpe ratio (net of costs) of the BGPNP-selected portfolio is not statistically significantly higher than that of the control groups. Procedure: 1. For each month, using the prior 20 days of daily returns for all 64 instruments, apply the BGPNP algorithm to solve 'min 1/2 ||Ax||^2' subject to '||x||_0 <= 2', where 'A' is the matrix of historical returns and 'x' is the vector of portfolio weights. 2. Use the Bregman kernel 'h_beta(x) = 1/2 ||x||^2 + 2*beta/3 ||x||_3/2^(3/2)' with 'beta=0.05'. The corresponding Bregman gradient step can be computed explicitly. 3. The resulting 'x' will have exactly two non-zero weights, identifying the two selected instruments. Normalize these weights to represent dollar allocations within the engine's risk limits. 4. Simulate holding these two instruments with their determined weights for the next month, applying measured trading costs (spreads, financing). 5. Repeat the process for a control group using BGPNP with 'beta=0' (which reduces to GPNP, a standard Euclidean minimum variance optimization with sparsity). 6. Repeat for a control group with two randomly selected instruments (weights also normalized). 7. Compare the annualized Sharpe ratios (net of costs) of the three strategies over the entire historical period. A 99th percentile random-sign null test will be used to assess significance. Failure: The BGPNP strategy's Sharpe ratio is not statistically significantly higher than the control groups, or its bootstrap interval includes zero. Run on history: Yes.",
+   "priority": 0.33,
+   "why_killed": "The complete absence of empirical financial evidence in the source paper, combined with the engine's consistent finding that trading costs are the binding constraint, makes this idea too speculative. The proposed test is also untradeable due to instrument selection constraints."
   },
   {
    "id": "2026-W42-5",
@@ -720,6 +798,32 @@
    "test": "N/A",
    "priority": 0.2,
    "why_killed": "The hypothesis explicitly states 'Nothing testable here,' as it does not specify any indicators or mechanisms that could be directly tested."
+  },
+  {
+   "id": "2026-W48-1",
+   "week": "2026-W48",
+   "status": "killed",
+   "title": "A COMPACTLY SUPPORTED DEFORMATION OPERATOR ON DISTRIBUTION FUNCTIONS: EXACT TAIL PRESERVATION AND METRIC IDENTITIES",
+   "field": "applied and numerical mathematics",
+   "source": "doi:10.46753/pjaa.2026.v013i02.008",
+   "url": "https://doi.org/10.46753/pjaa.2026.v013i02.008",
+   "hypothesis": "Nothing testable here. The paper introduces a mathematical framework for smoothly and locally deforming probability distributions, preserving specific quantile regions and tail properties. It does not propose any model of price dynamics, trader decisions, or market anomalies that would predict specific trading actions, costs, or returns. The authors explicitly state, \"We have not calibrated these models to data, and we have not tested their empirical performance in this work.\"",
+   "test": "N/A",
+   "priority": 0.2,
+   "why_killed": "The card itself states 'Nothing testable here,' and the original paper explicitly confirms no empirical testing or calibration was performed, meaning there is no testable hypothesis for the engine."
+  },
+  {
+   "id": "2026-W48-4",
+   "week": "2026-W48",
+   "status": "killed",
+   "title": "A Robust Optimization Framework for Energy System Capacity Expansion under Line Outage Uncertainty",
+   "field": "applied and numerical mathematics",
+   "source": "arXiv:2611.34113v1",
+   "url": "http://arxiv.org/abs/2611.34113v1",
+   "hypothesis": "Nothing testable here. This paper describes a robust optimization framework for long-term energy infrastructure planning, which involves physical assets (generation, storage, transmission) and physical uncertainties (line outages). It does not provide any model of price dynamics, trader decision-making, or market behavior that can be transferred to financial trading. The engine operates on short-term financial instruments, and its primary constraint is trading costs, not long-term physical capacity planning under infrastructure failure uncertainty.",
+   "test": "N/A",
+   "priority": 0.2,
+   "why_killed": "The idea is not a trading strategy or a financial hypothesis; it is an applied mathematics framework for long-term energy infrastructure planning, and its core concepts and solutions do not transfer to financial trading."
   },
   {
    "id": "2026-W40-5",

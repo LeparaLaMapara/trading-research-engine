@@ -1,0 +1,526 @@
+{
+ "tag": "2026-W48",
+ "stats": {
+  "harvested": 501,
+  "by_field": "96 applied and numerical mathematics, 71 computer science, 67 economics, 10 foundations, 15 mathematical and computational economics, 74 mathematics, 59 physics, 72 quantitative finance, 37 statistics",
+  "eligible": 76,
+  "full_text": 7,
+  "spend": "$0.44 over 35 calls"
+ },
+ "cards": [
+  {
+   "identifier": "doi:10.46753/pjaa.2026.v013i02.008",
+   "url": "https://doi.org/10.46753/pjaa.2026.v013i02.008",
+   "title": "A COMPACTLY SUPPORTED DEFORMATION OPERATOR ON DISTRIBUTION FUNCTIONS: EXACT TAIL PRESERVATION AND METRIC IDENTITIES",
+   "field": "applied and numerical mathematics",
+   "via": "OpenAlex 'numerical methods stochastic differential equations finance'",
+   "read_depth": "full (open-access PDF)",
+   "triage": 3,
+   "claim": "A smooth and localized change of probability distributions can be introduced for the modification of specific quantile regions while leaving the rest of the distribution intact.",
+   "mechanism": "The framework is based on the probability-scale transformation H\u03b5(u) = u + \u03b5\u03c8(u), where \u03c8 \u2208 C\u221ec (0, 1) is a compactly supported smooth bump function and |\u03b5|\u2225\u03c8\u2032\u2225\u221e < 1 ensures monotonicity. This transformation, when applied to a baseline cumulative distribution function (CDF) F, yields a new CDF G\u03b5 = H\u03b5 \u25e6 F. The compact support of \u03c8 ensures that quantiles outside a specified range [a, b] remain unchanged, including tail risk measures like Value-at-Risk (VaR) and Expected Shortfall (ES).",
+   "source_concept": "Distribution function deformation and quantile sensitivity in applied and numerical mathematics.",
+   "market_analogue": "Probability distributions of market variables, such as daily returns or price changes, could be modeled using this framework. The 'tails' of these distributions would correspond to extreme market movements (e.g., large gains or losses), while the 'middle' would represent typical market fluctuations. The deformation operator could be used to adjust the shape of the central part of a return distribution to reflect changing market conditions (e.g., volatility) without altering the assumed properties of extreme tail events, or vice-versa.",
+   "hypothesis": "Nothing testable here. The paper introduces a mathematical framework for smoothly and locally deforming probability distributions, preserving specific quantile regions and tail properties. It does not propose any model of price dynamics, trader decisions, or market anomalies that would predict specific trading actions, costs, or returns. The authors explicitly state, \"We have not calibrated these models to data, and we have not tested their empirical performance in this work.\"",
+   "test": "N/A",
+   "instruments": [],
+   "horizon": "N/A",
+   "data": [],
+   "expected_effect": "N/A",
+   "evidence_quality": "N/A",
+   "confidence": 0.0,
+   "quotes_verified": [
+    "We introduce a smooth and localized change of probability distributions for the modification of specific quantile regions while leaving the rest of the distribution intact.",
+    "The framework is based on the probability-scale transformation H\u03b5(u) = u + \u03b5\u03c8(u), where \u03c8 \u2208 C \u221e c (0, 1) and |\u03b5|\u2225\u03c8\u2032\u2225\u221e < 1.",
+    "The localized properties of the transformation and the accuracy of the theoretical results are shown.",
+    "These results provide a tractable framework for studying distributional sensitivity with prescribed quantiles and tail properties.",
+    "We adopt a more specific approach, constructing a perturbation which preserves all quantiles outside a specified range of probabilities, including some tail risk measures.",
+    "If supp \u03c8 \u2282 [a, b] \u2282 (0, 1), then H\u03b5(u) = H \u22121 \u03b5 (u) = u, u \u2208 [0, a] \u222a [b, 1].",
+    "For every baseline CDF F , G\u03b5(x) = F (x) whenever F (x) /\u2208 (a, b).",
+    "VaRp(G\u03b5) = VaRp(F ), p \u2208 (0, a] \u222a [b, 1).",
+    "ES+ \u03b1 (G\u03b5) = ES+ \u03b1 (F ), b \u2264 \u03b1 < 1.",
+    "We have not calibrated these models to data, and we have not tested their empirical performance in this work."
+   ],
+   "quotes_unverified": [],
+   "grounded": true,
+   "id": "2026-W48-1",
+   "red_team": {
+    "concerns": [
+     "The card explicitly states, 'Nothing testable here.'",
+     "The authors of the source paper explicitly state, 'We have not calibrated these models to data, and we have not tested their empirical performance in this work.'",
+     "The paper introduces a mathematical framework but does not propose any model of price dynamics, trader decisions, or market anomalies that would predict specific trading actions, costs, or returns.",
+     "There is no hypothesis to contradict, no data required for a test, and no trading actions to be affected by costs.",
+     "The market analogue is purely descriptive and does not translate into a concrete, testable trading strategy."
+    ],
+    "fatal": "The card itself states 'Nothing testable here,' and the original paper explicitly confirms no empirical testing or calibration was performed, meaning there is no testable hypothesis for the engine.",
+    "kill": true,
+    "information": 1,
+    "value": 1,
+    "cost": 5,
+    "revised_test": ""
+   }
+  },
+  {
+   "identifier": "arXiv:2611.32898v1",
+   "url": "http://arxiv.org/abs/2611.32898v1",
+   "title": "A Dimension-Free Bound on the FDR of the Benjamini-Hochberg Procedure under Slowly Decaying Gaussian Correlations",
+   "field": "mathematics",
+   "via": "arXiv math.ST",
+   "read_depth": "full",
+   "triage": 3,
+   "claim": "The Benjamini-Hochberg (BH) procedure controls the False Discovery Rate (FDR) at the nominal level, even for a large number of correlated Gaussian test statistics, provided their correlations decay at least as fast as a power of the inverse logarithm of the distance between their indices.",
+   "mechanism": "The paper demonstrates that if the absolute correlations decay at least as fast as a power of the inverse logarithm of the distance with an exponent larger than one, then the FDR of the original BH procedure is bounded by the nominal level times a factor that does not depend on the number of hypotheses. This is achieved through a truncated Hermite expansion of exceedance indicators, showing that main fluctuations are common to all thresholds and can be controlled, while remainders are too small to accumulate. This extends guarantees previously limited to independent or positively dependent cases, or those with logarithmic growth in the number of hypotheses.",
+   "source_concept": "Dimension-free bound on False Discovery Rate (FDR) of Benjamini-Hochberg procedure under slowly decaying Gaussian correlations.",
+   "market_analogue": "In trading, this concept transfers to the problem of multiple hypothesis testing when screening a large number of potential trading strategies or signals. Each strategy's historical performance (e.g., its t-statistic of mean daily returns) can be considered a 'Gaussian test statistic'. The 'distance between their indices' could correspond to an arbitrary but fixed ordering of these strategies (e.g., by instrument, then by parameter). The 'slowly decaying correlations' would mean that strategies that are 'closer' in this defined order have more correlated performance statistics, and this correlation diminishes with distance. The BH procedure would be applied to the p-values of these strategies to select a subset with a controlled proportion of false positives (strategies that appear profitable but are not). The analogy predicts that if the strategy performance statistics exhibit the specified correlation decay, the BH procedure remains reliable for screening a very large number of strategies without the risk of the FDR guarantee deteriorating solely due to the high number of tests.",
+   "hypothesis": "When screening a large number of candidate trading rules from a structured family (e.g., all hourly intraday windows on a set of instruments, ordered by instrument then by start/end hour), if the t-statistics of their historical daily returns exhibit slowly decaying Gaussian correlations (specifically, where the absolute correlation between rule `i` and rule `j` decays at least as fast as `C * log^(-(1+epsilon))(|i-j|+e)` for `epsilon > 0`), then applying the Benjamini-Hochberg procedure to the one-sided p-values of these t-statistics at a nominal level `alpha=0.1` will result in an empirical False Discovery Rate that is approximately `0.1` and does not increase with the total number of rules `m`.",
+   "test": "This test will re-evaluate a past screening experiment involving a large number of rules. 1. Identify a large set of candidate rules: Use the 28,728 intraday rules from E13 (7 FX majors, 2014-2022 data). 2. Order the rules: Create an arbitrary but fixed ordering for these rules (e.g., alphabetically by instrument, then by start hour, then by end hour). This defines `|i-j|`. 3. Calculate daily return series: For each of the 28,728 rules, compute its daily return series over the 2014-2022 period. 4. Estimate correlation matrix: Compute the `28728 x 28728` correlation matrix `Sigma` of these daily return series. 5. Check correlation decay condition: Analyze the estimated `Sigma`. For each lag `k = |i-j|`, find the maximum absolute correlation `max_{|i-j|=k} |Sigma_ij|`. Plot this maximum against `k`. Verify if this decay approximately follows `C * log^(-(1+epsilon))(k+e)` for some `epsilon > 0` and `C > 0`. If this condition is not met, the test stops, and the hypothesis is not applicable. 6. Simulate global null: Generate 20,000 independent `m`-dimensional Gaussian random vectors `T_sim`, where `m=28,728`. Each `T_sim` is drawn from `N(0, Sigma_estimated)`, where `Sigma_estimated` is the correlation matrix of daily returns computed in step 4. 7. Compute p-values: For each element `T_sim_i` in each simulated vector, calculate a one-sided p-value `P_i = 1 - Phi(T_sim_i)`. 8. Apply Benjamini-Hochberg: For each of the 20,000 sets of p-values, apply the BH procedure at a nominal level `alpha = 0.1`. Record `R`, the number of rejections. 9. Calculate empirical FDR: The empirical FDR is the proportion of the 20,000 simulations where `R > 0` (since all simulated hypotheses are true nulls, `pi_0=1`). 10. Evaluate: Compare the calculated empirical FDR to `alpha=0.1`. The null hypothesis is that the empirical FDR will be significantly different from `0.1`.",
+   "instruments": [
+    "EURUSD",
+    "GBPUSD",
+    "AUDUSD",
+    "NZDUSD",
+    "USDCAD",
+    "USDCHF",
+    "USDJPY"
+   ],
+   "horizon": "The historical data period for E13 (2014-2022) will be used to estimate correlations. The simulation itself is not time-dependent beyond the correlation estimation.",
+   "data": [
+    {
+     "what": "Daily returns for 28,728 intraday trading rules (buy at hour X, sell at hour Y) on 7 FX majors, 2014-2022.",
+     "status": "held",
+     "source": "Broker bars (derived from M1 bars, aggregated to daily for rule performance)"
+    }
+   ],
+   "expected_effect": "The paper's numerical experiments for `alpha=0.1` show that 'The empirical FDR lies between 0.09 and 0.11 in all cases and shows no growth in m.' Therefore, the expected effect is that the empirical FDR, calculated from simulations using market-derived correlation structures, will be close to 0.1.",
+   "evidence_quality": "High. The paper provides a rigorous mathematical proof for the dimension-free bound under specified conditions and supports it with numerical simulations where the empirical FDR closely matches the nominal level for large `m`.",
+   "confidence": 0.9,
+   "quotes_verified": [
+    "The Benjamini\u2013Hochberg (BH) procedure is proven to control the false discovery rate under independence and under positive dependence.",
+    "We show that if the correlations decay at least as fast as a power of the inverse logarithm of the distance with exponent larger than one, then the false discovery rate of the original BH procedure is bounded by the nominal level times a factor that does not depend on the number of hypotheses.",
+    "The result holds for both one- and two-sided tests, and the procedure uses no knowledge of the correlations. The class allows correlations of both signs.",
+    "For Gaussian test statistics, this question has been taken up from several directions.",
+    "In this short note, we answer this question when the correlation between two test statistics decays with the distance between their indices. This includes stationary dependence, in which the correlation depends only on this distance."
+   ],
+   "quotes_unverified": [
+    "Suppose we observe a Gaussian vector T=(T_1,...,T_m)^T ~ N(mu,Sigma) with unknown mean vector mu=(mu_1,...,mu_m)^T and unknown covariance matrix Sigma whose diagonal entries equal one.",
+    "Let P_(1)<=...<=P_(m) be the ordered p-values. At level alpha in (0,1), BH rejects H_i^0 if and only if P_i<=alpha R/m, where R=max{1<=i<=m:P_(i)<=alpha i/m} is the number of rejections, with R=0 (no rejection) if the set is empty.",
+    "The FDR is FDR(alpha;m,mu,Sigma)=E[V/(R v 1)], where a v b=max{a,b}.",
+    "Table 1: Values of F_{epsilon,C,m}(alpha;pi_0) under various situations with m=10^4 and m=10^8. ... The values appear to change little with m, which illustrates that the FDR bound is free of m.",
+    "The empirical FDR lies between 0.09 and 0.11 in all cases and shows no growth in m."
+   ],
+   "grounded": true,
+   "id": "2026-W48-2",
+   "red_team": {
+    "concerns": [
+     "The primary objective of this engine is to find profitable trading strategies. Experiment E13 already demonstrated that the 28,728 intraday rules, which form the basis for this test, were not profitable after costs in the out-of-sample period (2023-2026). Therefore, validating a statistical screening procedure on a set of strategies already proven to be unprofitable has very low value for the engine's core mission.",
+     "The computational cost of estimating a 28,728 x 28,728 correlation matrix (approximately 6.6 GB for double-precision floats) and then performing 20,000 high-dimensional Gaussian simulations is extremely high. This likely exceeds the practical memory and CPU limits of the Databricks environment (4 CPUs, 16 GB) for a single job, or would require an impractically long execution time.",
+     "While the test aims to verify a statistical property of the Benjamini-Hochberg procedure under specific correlation structures, its utility is severely limited by the fact that the underlying population of strategies (from E13) contains no demonstrable edge after costs. Even if the FDR control is perfect, it will only correctly identify that there are no (or very few) profitable strategies in this specific pool."
+    ],
+    "fatal": "The proposed test, while statistically interesting, does not contribute to the engine's goal of finding profitable trading strategies. The strategies it would screen (from E13) have already been shown to be unprofitable after costs, making the validation of the screening method on this specific set of strategies an academic exercise with no practical value for generating returns.",
+    "kill": true,
+    "information": 2,
+    "value": 1,
+    "cost": 5,
+    "revised_test": ""
+   }
+  },
+  {
+   "identifier": "arXiv:2611.32092v2",
+   "url": "http://arxiv.org/abs/2611.32092v2",
+   "title": "A Fused Gaussian Process Bandit Framework for Multi-Fidelity Bayesian Optimization",
+   "field": "computer science",
+   "via": "arXiv cs.LG",
+   "read_depth": "full",
+   "triage": 3,
+   "claim": "A multi-fidelity Bayesian optimization framework can efficiently discover profitable trading strategies by leveraging cheaper, less accurate evaluations to guide the search for expensive, accurate evaluations, thereby reducing the overall cost of strategy development.",
+   "mechanism": "The FGP-UCB algorithm employs an autoregressive Gaussian Process model to fuse low-fidelity (cheap, approximate) and high-fidelity (expensive, accurate) observations, explicitly accounting for inter-fidelity correlation and uncertainty. It uses an Upper Confidence Bound (UCB) based acquisition function to sequentially select the next evaluation point and its fidelity level, balancing exploration of uncertain areas with exploitation of promising ones. This approach aims to achieve theoretical simple-regret guarantees and reduce the number of costly high-fidelity evaluations needed to find an optimal solution.",
+   "source_concept": "Multi-Fidelity Bayesian Optimization (MFBO) from computer science.",
+   "market_analogue": "The 'black-box function' is the net-of-cost Sharpe ratio of a trading strategy. 'High-fidelity evaluations' correspond to full backtests using D1 bars with all measured costs (spread, commission, financing) over the entire available history, which are computationally expensive. 'Low-fidelity evaluations' correspond to faster backtests using D1 bars with simplified costs (e.g., fixed spread) or a shorter historical period, which are cheaper. The 'design space' is the set of hyperparameters for a trading strategy (e.g., lookback periods, thresholds). The 'optimization goal' is to maximize the net-of-cost Sharpe ratio. The 'fidelity selection threshold' (\u03c4L) determines when to switch from cheap low-fidelity exploration to expensive high-fidelity exploitation.",
+   "hypothesis": "Applying the FGP-UCB framework to optimize the `lookback_period` (range 10 to 60 days) and `exit_threshold` (range 0.5 to 2.0 ATR) parameters of a simple trend-following strategy on ETHUSD will yield a strategy that achieves a net-of-cost Sharpe ratio greater than 0.20 on ETHUSD over the out-of-sample period of 2023-2026.",
+   "test": "Define the search space for `lookback_period` (e.g., 10 to 60 days, integer steps) and `exit_threshold` (e.g., 0.5 to 2.0 ATR, 0.1 steps). Implement the FGP-UCB algorithm. Define the low-fidelity function as a backtest of the trend-following strategy on ETHUSD D1 bars from 2014-2022, using a fixed spread cost of $3/ETH, returning the Sharpe ratio. Define the high-fidelity function as a backtest of the same strategy on ETHUSD D1 bars from 2014-2022, using full measured costs (spread, commission, financing for shorts/longs), returning the Sharpe ratio. Run FGP-UCB for a fixed budget of 500 low-fidelity equivalent evaluations (e.g., 1 high-fidelity evaluation costs 10 low-fidelity evaluations). The algorithm will recommend an optimal parameter set. Backtest the strategy with these recommended parameters on ETHUSD D1 bars from 2023-2026, using full measured costs. The null hypothesis is that the resulting strategy's Sharpe ratio on the 2023-2026 out-of-sample period is not greater than 0.20, or it fails to pass the P1 audit criteria (beating 99th percentile of random-sign nulls, surviving doubled costs, most years positive). This test can be run entirely on historical data.",
+   "instruments": [
+    "ETHUSD"
+   ],
+   "horizon": "Days to weeks (strategy holding period)",
+   "data": [
+    {
+     "what": "ETHUSD D1 bars (open, high, low, close, volume)",
+     "status": "held",
+     "source": "broker"
+    },
+    {
+     "what": "ETHUSD measured spread, commission, financing rates",
+     "status": "held",
+     "source": "broker (from E04, E09, engine facts)"
+    }
+   ],
+   "expected_effect": "For a given budget of evaluations, FGP-UCB will find a set of strategy parameters that yields a higher net-of-cost Sharpe ratio compared to optimization methods that rely solely on high-fidelity evaluations, or those that do not explicitly model cross-fidelity correlations. The paper states, \"Our method consistently outperforms existing approaches in terms of sample efficiency and simple regret, especially in data-limited settings,\" and \"FGP-UCB takes the lead later and achieves the highest average observed Ic at the largest budget\" in its real-world HTS manufacturing case study.",
+   "evidence_quality": "Medium. The paper provides theoretical guarantees for simple regret and empirical validation on synthetic benchmarks and one real-world engineering problem. The real-world application (HTS manufacturing) is analogous to financial optimization, but direct transferability to financial markets, with their unique noise characteristics, regime shifts, and potentially complex fidelity correlations, remains to be empirically verified. A potential pitfall is that \"When the correlation between fidelities is strong (i.e., the approximation f_L \u2248 f_H is good), the high-value set X_H is significantly smaller than the full domain X.\" If the correlation between simplified-cost D1 backtests and full-cost D1 backtests is weak for trading strategies, the efficiency gains may diminish.",
+   "confidence": 0.6,
+   "quotes_verified": [
+    "Multi-fidelity BO (MFBO) algorithms aim to strategically combine these information sources to achieve an optimal trade-off between accuracy and evaluation cost.",
+    "Our method extends the autoregressive GP framework to a fused GP surrogate model that jointly models high- and low-fidelity functions through their latent correlation structure and integrates it with the upper confidence bound (UCB) based acquisition strategy which provides sub-linear regret guarantees.",
+    "The core strategy involves utilizing low-fidelity evaluations to broadly explore the design space, while reserving high-fidelity queries to refine solutions in promising regions",
+    "FGP-UCB explicitly captures both the inter-fidelity correlation and residuals while accounting for parameter uncertainty in its predictions.",
+    "Theoretically, we derive regret bounds showing that FGP-UCB requires fewer high-fidelity queries and converges more efficiently than single-fidelity or loosely coupled multi-fidelity strategies."
+   ],
+   "quotes_unverified": [
+    "Empirically, our method consistently outperforms existing approaches in terms of sample efficiency and simple regret, especially in data-limited settings.",
+    "FGP-UCB takes the lead later and achieves the highest average observed Ic at the largest budget",
+    "When the correlation between fidelities is strong (i.e., the approximation f_L \u2248 f_H is good), the high-value set X_H is significantly smaller than the full domain X."
+   ],
+   "grounded": true,
+   "id": "2026-W48-3",
+   "red_team": {
+    "concerns": [
+     "The core strategy (simple trend-following on ETHUSD) has already been shown by Audit A01 to have no edge in the proposed out-of-sample period (2023-2026), with a slightly negative Sharpe ratio (-0.04) since September 2022. Optimizing parameters for a strategy that demonstrably lacks an edge in the target period is futile, regardless of the optimization framework's efficiency.",
+     "While the test explicitly includes full measured costs, the underlying strategy's performance after costs has been shown to be negative in the relevant period, meaning costs would eat any potential (non-existent) effect.",
+     "The paper's empirical validation is on synthetic benchmarks and an engineering problem, not financial markets. The assumption of strong correlation between low-fidelity (simplified costs/shorter history) and high-fidelity (full costs/full history) backtests for trading strategies, which is crucial for MFBO's efficiency gains, is unverified and potentially weak in financial data.",
+     "A target Sharpe ratio of 0.20 is very low, especially given the history of failed strategies and the need to overcome significant crypto CFD financing costs. Even if an edge *were* present, 0.20 is unlikely to pass the P1 audit criteria after accounting for multiple testing (N=307)."
+    ],
+    "fatal": "The hypothesis is already contradicted by an experiment we ran (Audit A01).",
+    "kill": true,
+    "information": 2,
+    "value": 1,
+    "cost": 4,
+    "revised_test": ""
+   }
+  },
+  {
+   "identifier": "arXiv:2611.34113v1",
+   "url": "http://arxiv.org/abs/2611.34113v1",
+   "title": "A Robust Optimization Framework for Energy System Capacity Expansion under Line Outage Uncertainty",
+   "field": "applied and numerical mathematics",
+   "via": "arXiv math.OC",
+   "read_depth": "abstract",
+   "triage": 3,
+   "claim": "The paper claims that a \"two-stage, scenario-based robust optimization problem\" can find \"optimal investments in generation, storage, and transmission\" that \"nearly eliminate loss of load in 1000 simulated outage scenarios\" and achieve a \"mean system cost is within 0.2% of the deterministic plan and about 4.5% below the heuristic\" by hedging against \"most severe\" \"time-varying outage scenarios\".",
+   "mechanism": "The mechanism involves formulating the problem as a \"two-stage, scenario-based robust optimization problem that samples time-varying outage scenarios from a Markov model and hedges the investments against the most severe ones.\" This is solved using a \"memory-augmented Benders decomposition algorithm combined with Monte Carlo simulation.\"",
+   "source_concept": "The core concept is \"robust optimization\" applied to \"capacity expansion models\" under \"line outage uncertainty,\" where \"time-varying outage scenarios\" are sampled from a \"Markov model\" to make \"optimal investments\" that are robust to \"most severe ones.\"",
+   "market_analogue": "In a market context, \"capacity expansion models\" could conceptually relate to portfolio construction or strategy allocation. \"Generation, storage, and transmission\" might be analogous to different asset classes or trading strategies. \"Line outage uncertainty\" could be likened to extreme market events, liquidity shocks, or specific instrument failures. \"Optimal investments\" would then correspond to optimal portfolio weights or strategy allocations. \"Robust optimization\" could be a method for portfolio construction aiming to perform well under a range of adverse market conditions or scenarios. A \"Markov model\" for \"time-varying outage scenarios\" could be a Markov model for market regime changes or extreme event probabilities. \"Loss of load\" could be analogous to severe portfolio drawdown or failure to meet a risk target. \"System cost\" might correspond to the total cost of holding a portfolio (financing, transaction costs) or capital at risk.",
+   "hypothesis": "Nothing testable here. This paper describes a robust optimization framework for long-term energy infrastructure planning, which involves physical assets (generation, storage, transmission) and physical uncertainties (line outages). It does not provide any model of price dynamics, trader decision-making, or market behavior that can be transferred to financial trading. The engine operates on short-term financial instruments, and its primary constraint is trading costs, not long-term physical capacity planning under infrastructure failure uncertainty.",
+   "test": "N/A",
+   "instruments": [],
+   "horizon": "N/A",
+   "data": [],
+   "expected_effect": "N/A",
+   "evidence_quality": "N/A",
+   "confidence": 0.0,
+   "quotes_verified": [
+    "Capacity expansion models are widely used in climate and energy policy analysis to find optimal investments in generation, storage, and transmission.",
+    "We develop a capacity expansion model in which the risk of line failures shapes the investments in all parts of the system.",
+    "We formulate it as a two-stage, scenario-based robust optimization problem that samples time-varying outage scenarios from a Markov model and hedges the investments against the most severe ones.",
+    "Like the heuristic, the robust plans nearly eliminate loss of load in 1000 simulated outage scenarios.",
+    "Their mean system cost is within 0.2% of the deterministic plan and about 4.5% below the heuristic.",
+    "Instead of adding more generation capacity, the robust approach mainly changes the type and location of capacity, for example, by spreading storage across the network."
+   ],
+   "quotes_unverified": [],
+   "grounded": true,
+   "id": "2026-W48-4",
+   "red_team": {
+    "concerns": [
+     "The idea is from an entirely different field (energy system capacity expansion) and does not provide any model of price dynamics, trader decision-making, or market behavior transferable to financial trading.",
+     "The 'market analogue' is superficial and does not translate the core problem or its solution into an actionable financial trading hypothesis. The paper's claims about 'optimal investments' and 'system cost' are specific to physical infrastructure and have no direct financial market equivalent for trading CFDs.",
+     "The mechanism (two-stage robust optimization for physical outages using Markov models) is not applicable to the engine's domain of short-term financial trading.",
+     "The data required for the original problem (e.g., generation capacity, line outage scenarios) is irrelevant and unavailable for financial markets. Any attempt to find analogous financial data would require an entirely new, speculative research project not supported by the paper.",
+     "Costs (spread, financing, rollover) cannot be evaluated against an effect that does not exist in the financial domain. The paper's 'system cost' is not comparable to trading costs.",
+     "The hypothesis itself states 'Nothing testable here' and correctly identifies the fundamental mismatch with the engine's purpose and constraints."
+    ],
+    "fatal": "The idea is not a trading strategy or a financial hypothesis; it is an applied mathematics framework for long-term energy infrastructure planning, and its core concepts and solutions do not transfer to financial trading.",
+    "kill": true,
+    "information": 1,
+    "value": 1,
+    "cost": 5,
+    "revised_test": ""
+   }
+  },
+  {
+   "identifier": "arXiv:2611.34589v1",
+   "url": "http://arxiv.org/abs/2611.34589v1",
+   "title": "A branching construction for nonlinear Hawkes processes - Application to a case of infinite inhibition",
+   "field": "mathematics",
+   "via": "arXiv math.PR",
+   "read_depth": "truncated at 120000 chars of 135748",
+   "triage": 3,
+   "claim": "A self-exciting point process (Hawkes process) with infinite and immediate inhibition exhibits stable, linear growth in the number of events over time, even for strongly supercritical reproduction functions.",
+   "mechanism": "The paper states that 'when the refractory period occurs immediately after an event, then the number of event growths linearly with time even for strongly supercritical reproduction functions.' This is because 'in the case \u03b4=0, each new point creates an inhibition period immediately after its arrival, thus exactly one point arrives between each inhibition period, which simplifies our study.' This immediate inhibition 'freezes' the process for the duration of the refractory period (\u03b5), preventing an exponential cascade of events.",
+   "source_concept": "Hawkes processes with infinite, immediate inhibition (\u03b4=0) and a strong refractory period (\u03b5).",
+   "market_analogue": "The 'Hawkes process' is analogous to the sequence of significant daily price movements in a financial instrument. An 'event' is defined as a daily absolute log return exceeding a specific threshold 'k'. 'Infinite inhibition' means that after an event is counted on day 't', no further events are counted for '\u03b5' trading days (a counting rule, not a suppression of market activity). 'No delay (\u03b4=0)' means this inhibition starts immediately on the day the event is counted. The 'reproduction function (h)' represents the tendency of past significant moves to trigger future significant moves. The 'number of events (N^1_t)' is the cumulative count of these filtered events over time 't' (measured in trading days).",
+   "hypothesis": "For ETHUSD, ADAUSD, BCHUSD, LTCUSD, AUDCAD, AUDNZD, EURCAD, EURGBP, and USDSGD, if an 'event' is defined as a daily absolute log return exceeding a threshold 'k' (e.g., the median absolute daily log return for that instrument), and an immediate inhibitory period of \u03b5 trading days (e.g., 5 trading days) is applied (meaning only one event is counted within any \u03b5-day window), then the cumulative number of such filtered events (N^1_t) will grow linearly with time (t), such that the ratio N^1_t / t converges to a positive constant within the bounds [1/(\u03b5 + 1/\u03bc), 1/\u03b5], where \u03bc is the immigration rate (rate of events not caused by past events).",
+   "test": "1. **Data**: D1 broker bars for ETHUSD, ADAUSD, BCHUSD, LTCUSD, AUDCAD, AUDNZD, EURCAD, EURGBP, USDSGD from 2014 to present. 2. **Procedure**: For each instrument, calculate daily log returns. Determine the threshold 'k' as the median absolute daily log return over the entire history. Set the inhibition period '\u03b5' to 5 trading days. Construct the time series N^1_t by counting events: an event is recorded on day 'd' if the absolute log return on day 'd' exceeds 'k', and no event was recorded in the preceding \u03b5-1 days. If an event is recorded on day 'd', no further events can be recorded until day 'd + \u03b5'. Calculate the ratio N^1_t / t for all 't' (number of trading days) from 100 days to the end of the historical data. 3. **Null Hypothesis**: The ratio N^1_t / t does not converge to a positive constant, or exhibits significant non-linear growth (e.g., exponential growth or decline, or persistent oscillations). 4. **Failure Criteria**: If a statistical test (e.g., regression of N^1_t on t, or analysis of the stability of N^1_t / t) rejects the linear growth hypothesis with a p-value < 0.01, or if the empirical ratio N^1_t / t falls consistently outside the theoretically predicted bounds [1/(\u03b5 + 1/\u03bc), 1/\u03b5] for an estimated \u03bc. 5. **Historical Test**: This test can be run entirely on historical data before any live trading slots are allocated.",
+   "instruments": [
+    "ETHUSD",
+    "ADAUSD",
+    "BCHUSD",
+    "LTCUSD",
+    "AUDCAD",
+    "AUDNZD",
+    "EURCAD",
+    "EURGBP",
+    "USDSGD"
+   ],
+   "horizon": "Daily (D1 bars) for event definition, long-term for cumulative count analysis.",
+   "data": [
+    {
+     "what": "D1 broker bars (open, high, low, close, volume) for specified instruments.",
+     "status": "held",
+     "source": "IC Markets"
+    }
+   ],
+   "expected_effect": "The cumulative number of filtered events (N^1_t) will grow linearly with time (t), meaning the ratio N^1_t / t will converge to a positive constant.",
+   "evidence_quality": "High. The paper provides theoretical proofs for this property within the mathematical framework of Hawkes processes, supported by mathematical lemmas and propositions. The applicability to real-world financial data, however, remains an empirical question.",
+   "confidence": 0.7,
+   "quotes_verified": [
+    "A branching construction for nonlinear Hawkes processes - Application to a case of infinite inhibition.",
+    "We finally study the impact of adding periods of infinite inhibition after each event of a supercritical Hawkes process.",
+    "In particular we show that depending on the existence of a delay for this infinite inhibition, the process can exhibit either linear or exponential growth of the number of events with time.",
+    "We prove in particular that when the refractory period occurs immediately after an event, then the number of event growths linearly with time even for strongly supercritical reproduction functions."
+   ],
+   "quotes_unverified": [
+    "If there is no delay, that is \u03b4=0, we always obtain a stable process in the sense that N^1_t grows linearly, as for a Poisson point process.",
+    "If h\u2208L^1_Loc(R_+) then 1/(\u03b5+1/\u03bc) \u2264 liminf_t\u2192\u221e N^1_t / t \u2264 limsup_t\u2192\u221e N^1_t / t \u2264 1/\u03b5.",
+    "This function models a strong refractory period after each birth event (or equivalently an infinite inhibition) preventing the arrival of any new individual with type 1 on the interval [\u03b4,\u03b4+\u03b5].",
+    "In the case \u03b4=0, each new point creates an inhibition period immediately after its arrival, thus exactly one point arrives between each inhibition period, which simplifies our study."
+   ],
+   "grounded": true,
+   "id": "2026-W48-5",
+   "red_team": {
+    "concerns": [
+     "The calculation of the threshold 'k' uses lookahead bias by determining the median absolute daily log return over the entire history. This would need to be re-specified to use only past data (e.g., a rolling median or an initial training period) to be a valid historical test.",
+     "The hypothesis describes a descriptive statistical property (linear growth of event counts) rather than a predictive signal or a basis for a trading strategy. Even if proven true, it does not directly provide a mechanism for generating profit or an actionable trading rule for the engine.",
+     "The paper is theoretical and does not provide empirical evidence on financial markets, nor does it address trading costs or out-of-sample performance in a financial context."
+    ],
+    "fatal": "The hypothesis, even if true, does not provide a tradeable edge or a basis for a trading strategy for the engine.",
+    "kill": true,
+    "information": 1,
+    "value": 1,
+    "cost": 2,
+    "revised_test": ""
+   }
+  },
+  {
+   "identifier": "arXiv:2611.26793v1",
+   "url": "http://arxiv.org/abs/2611.26793v1",
+   "title": "A functional Breuer-Major theorem under finite variance, with application to the $R/S$ test for long memory",
+   "field": "mathematics",
+   "via": "arXiv math.ST",
+   "read_depth": "full",
+   "triage": 3,
+   "claim": "This paper presents an improved statistical test for long-range dependence (LRD) in time series data using the modified R/S statistic $T(n,q)$ with a data-driven choice of the truncation parameter $q$, denoted $\\hat{q}_W$. This choice, based on the Whittle estimator of an ARFIMA(1,d,0) model, combines good size and power, and its use is recommended in practice.",
+   "mechanism": "The mechanism involves the rescaled range (R/S) statistic, modified by Lo (1991) to account for autocorrelations, and further refined by a data-driven selection of the truncation parameter $q$. Specifically, $\\hat{q}_W = [n^{\\min(1/2,\\,1/2-\\hat{d})}]$, where $\\hat{d}$ is the Whittle estimator of the memory parameter $d$ from an ARFIMA(1,d,0) model. This estimator aims to separate short-range dependence from long memory, leading to a more robust test for LRD, with a one-sided rejection rule against a critical value derived from a Brownian motion process.",
+   "source_concept": "Testing for long-memory in observed data using the $R/S$ statistics.",
+   "market_analogue": "The 'observed data' ($Y_i$) corresponds to financial time series, specifically daily absolute log-returns of market instruments. The underlying theoretical stationary Gaussian sequence ($X_i$) and the function $G(X_i)$ producing $Y_i$ are mathematical constructs to model the dependence structure of these financial time series.",
+   "hypothesis": "For daily absolute log-returns of ETHUSD or AUDCAD, the modified R/S test $T(n, \\hat{q}_W)$ will correctly identify short-range dependence (H0) in synthetic SRD data at a 5% nominal level (empirical size $\\leq$ 7%) and long-range dependence (H1) in synthetic LRD data with an empirical power of at least 50%.",
+   "test": "Compute daily absolute log-returns for ETHUSD and AUDCAD using D1 broker bars from their full available history. For the test, implement the modified R/S statistic $T(n,q)$ as defined in Theorem 2, and the data-driven truncation parameter $\\hat{q}_W$ as defined in Proposition 2, using a Whittle estimator for an ARFIMA(1,d,0) model to estimate $d$. The critical value for a one-sided test (reject H0 if $T > 1.747$) is from Table 1 of the paper. \n\n1.  **Size Evaluation:** Generate 10,000 synthetic short-range dependent (SRD) time series (e.g., AR(1) processes with varying $\\phi$, or i.i.d. Gaussian sequences, similar to models M3 and M5 in the paper) of the same length as the market data. Apply the $T(n, \\hat{q}_W)$ test to each series and record the proportion of rejections. The test fails if this empirical size significantly exceeds 7% (e.g., >10%).\n2.  **Power Evaluation:** Generate 10,000 synthetic long-range dependent (LRD) time series (e.g., ARFIMA(0,d,0) processes with $d>0$, similar to model M3 in the paper) of the same length as the market data. Apply the $T(n, \\hat{q}_W)$ test to each series and record the proportion of rejections. The test fails if this empirical power is below 50%.\n3.  **Market Data Application:** Apply the $T(n, \\hat{q}_W)$ test to the actual ETHUSD and AUDCAD absolute log-returns. The test fails if the results for market data are inconsistent with other established long-memory tests (e.g., GPH, wavelet) or if the test exhibits a strong, unexplainable bias (e.g., always rejecting H0 regardless of known market conditions). This test can be run entirely on historical data.",
+   "instruments": [
+    "ETHUSD",
+    "AUDCAD"
+   ],
+   "horizon": "D1",
+   "data": [
+    {
+     "what": "Daily close prices for ETHUSD and AUDCAD",
+     "status": "held",
+     "source": "broker bars (since 2014 or later)"
+    },
+    {
+     "what": "Whittle estimator for ARFIMA(1,d,0) model (algorithm)",
+     "status": "free",
+     "source": "implementation from paper's description"
+    },
+    {
+     "what": "Synthetic SRD/LRD data for simulation",
+     "status": "free",
+     "source": "generated based on paper's models"
+    }
+   ],
+   "expected_effect": "The test will demonstrate the claimed properties of correct size and power on synthetic data, and provide a robust classification of short-range or long-range dependence for the absolute daily log-returns of ETHUSD and AUDCAD.",
+   "evidence_quality": "Moderate. The paper provides theoretical proofs and extensive Monte Carlo simulations supporting the performance of the proposed test, particularly for the $\\hat{q}_W$ choice. It directly addresses the application to financial data and recommends its use. However, the simulations are on synthetic data, not real financial time series, and the paper acknowledges 'some size distortion remains for strongly dependent AR (1) sequences in small samples' and difficulties near the boundary between short and long memory.",
+   "confidence": 0.8,
+   "quotes_verified": [
+    "We believe that this development has a potential to give a better insight on the controversial issue whether financial data has a long memory.",
+    "The data-driven choice $\\hat{q}_{W}$ , based on the Whittle estimator of an ARFIMA $(1,d,0)$ model, combines the advantages of both approaches.",
+    "Its size is close to, or slightly below, the nominal level for i.i.d. sequences (3.6% for $n=10000$ ), for model M4 under H0 and for AR $(1)$ sequences (5.8% for $\\phi=0.9$ and $n=5000$ ), although some size distortion remains for strongly dependent AR $(1)$ sequences in small samples (9.3% for $\\phi=0.9$ and $n=1000$ ).",
+    "Its power is comparable to the one of $\\hat{q}_{b}$ : 83.6% for model M1 with $\\alpha=0.8$ and $n=5000$ , and 87.5% (against 67.9% for $q_{Lo}$ ) for model M3 with $d=0.3$ and $n=1000$ .",
+    "Among the rules considered here, $\\hat{q}_{W}$ provides the best compromise between size and power, and we recommend its use in practice."
+   ],
+   "quotes_unverified": [
+    "For this reason, the question of how to test long-memory in financial data, specially in the case of stock returns, has often become a source of major controversies..."
+   ],
+   "grounded": true,
+   "id": "2026-W48-6",
+   "red_team": {
+    "concerns": [
+     "The idea is a statistical diagnostic test for long-range dependence, not a trading strategy. The engine's binding constraint is the cost of trading, and this proposal offers no clear path to profitability or how it would overcome these costs.",
+     "Previous experiments (E05, E07, A01) show that even clear long-memory patterns (e.g., trend following on Ethereum) have either vanished or failed to be consistently profitable after costs, suggesting that identifying LRD alone does not translate to a tradeable edge for this engine.",
+     "The 'Market Data Application' step in the proposed test lacks clear success/failure criteria for the market data itself, making its purpose for the engine unclear beyond a statistical observation.",
+     "While the test itself doesn't involve lookahead for its *statistical properties* evaluation, any subsequent attempt to use the identified LRD for a *trading strategy* would require careful handling of lookahead in the estimation of the truncation parameter (d-hat) in a live or simulated forward context."
+    ],
+    "fatal": "The idea is a statistical diagnostic without a direct link to a tradeable strategy that addresses the engine's binding constraint of trading costs. The engine's history suggests that properties like long memory (trend) have not translated into sustainable profitability after costs.",
+    "kill": true,
+    "information": 2,
+    "value": 1,
+    "cost": 3,
+    "revised_test": ""
+   }
+  },
+  {
+   "identifier": "arXiv:2611.32961v1",
+   "url": "http://arxiv.org/abs/2611.32961v1",
+   "title": "Anomalous front propagation in many-body quantum transport with memory-dependent resetting",
+   "field": "physics",
+   "via": "arXiv cond-mat.stat-mech",
+   "read_depth": "truncated at 120000 chars of 153117",
+   "triage": 3,
+   "claim": "If financial markets exhibit dynamics analogous to 'memory-dependent resetting' as described in quantum transport, then the extreme-value statistics of asset prices will transition from Tracy-Widom to Gaussian, and the characteristic width of extreme price fluctuations will grow logarithmically with time, rather than as a power law.",
+   "mechanism": "The paper introduces a 'stochastic protocol that explicitly couples the quantum dynamics to its own past history'. This protocol 'interrupts the unitary evolution of a many-body system at random Poissonian times, resetting the entire state to one visited at a uniformly chosen time in its past history.' This competition between unitary evolution (driving spreading) and memory-based resets (counteracting spreading) leads to a 'dramatic slowdown' and qualitative changes in fluctuation properties.",
+   "source_concept": "Anomalous front propagation in many-body quantum transport with memory-dependent resetting. Specifically, the transformation of ballistic transport into logarithmically slow propagation and the change of extreme-value statistics from Tracy-Widom to Gaussian due to memory-dependent resetting.",
+   "market_analogue": "The 'many-body quantum system' is analogous to a financial market, or a collection of related instruments. 'Front propagation' represents the long-term trend or maximum price reached by a financial instrument. 'Unitary evolution' or 'ballistic transport' corresponds to persistent, linear trends in price movement. 'Memory-dependent resetting' is a hypothetical market mechanism where, at random times, the price of an instrument reverts to a price it held at a uniformly random point in its past history, rather than to a fixed mean or being forgotten. The 'extreme-value statistics' (EVS) refer to the statistical distribution of the maximum price achieved over a given period. 't' is the duration of the observation window in market time (e.g., number of trading days). 'X_max(t)' is the maximum daily closing price observed within a time window of length 't'. 'Front edge broadening' is the standard deviation of the distribution of X_max(t).",
+   "hypothesis": "For cryptocurrencies (ETHUSD, ADAUSD, BCHUSD, LTCUSD), the extreme-value statistics of the maximum daily closing price observed over rolling windows of length 'T' will exhibit a Gaussian distribution, and the standard deviation of these maximums will scale with 'sqrt(ln T)'. This outcome would suggest that the price dynamics of these instruments are analogous to systems undergoing memory-dependent resetting, contrasting with the Tracy-Widom distribution and T^(1/3) scaling predicted for ballistic transport.",
+   "test": "For each of ETHUSD, ADAUSD, BCHUSD, and LTCUSD, use daily closing prices from 2017 to 2026. For a range of rolling window lengths 'T' (e.g., 30, 60, 90, 180, 360, 720 days), calculate the maximum daily closing price ('X_max_window') for every possible window in the historical data. Standardize these 'X_max_window' values by subtracting their mean and dividing by their standard deviation for each 'T'. Perform goodness-of-fit tests (e.g., Shapiro-Wilk for normality, or Kolmogorov-Smirnov against theoretical Gaussian and Tracy-Widom distributions) on the standardized values. Separately, plot the standard deviation of 'X_max_window' against 'T' on a log-log scale to check for power-law scaling (H0: T^(1/3)) and against 'ln T' on a log-linear scale to check for logarithmic scaling (H1: sqrt(ln T)). The test fails if Tracy-Widom provides a significantly better fit or if the standard deviation scales as T^(1/3).",
+   "instruments": [
+    "ETHUSD",
+    "ADAUSD",
+    "BCHUSD",
+    "LTCUSD"
+   ],
+   "horizon": "Long-term (daily bars, multiple years of data)",
+   "data": [
+    {
+     "what": "Daily closing prices for ETHUSD, ADAUSD, BCHUSD, LTCUSD",
+     "status": "held",
+     "source": "broker bars (D1 back to 2014 or later for many)"
+    }
+   ],
+   "expected_effect": "If the hypothesis is true, the standardized extreme-value distributions of cryptocurrency prices will be better described by a Gaussian distribution than a Tracy-Widom distribution. The standard deviation of the maximum price in a window will grow as sqrt(ln T) rather than T^(1/3). This implies that long-term trends are weaker and extreme price movements are not as 'extreme' (i.e., more probable) as predicted by standard ballistic models, which would challenge simple trend-following strategies and impact risk management.",
+   "evidence_quality": "Low. The paper is from theoretical physics, and the analogy to financial markets is conceptual. While extreme value theory is relevant to finance, 'memory-dependent resetting' is a theoretical protocol rather than an observed market phenomenon, and its direct mapping is speculative.",
+   "confidence": 0.3,
+   "quotes_verified": [
+    "memory transforms ballistic transport into logarithmically slow propagation without arresting spreading.",
+    "the front edge broadens as $\\sqrt{\\ln t}$ rather than $t^{1/3}$ at late times and develops a qualitatively different edge structure.",
+    "the extreme-value statistics change from Tracy\u2013Widom to Gaussian",
+    "Our protocol interrupts the unitary evolution of a many-body system at random Poissonian times, resetting the entire state to one visited at a uniformly chosen time in its past history.",
+    "Consequently, current fluctuations are much larger relative to the mean than in the reset-free case."
+   ],
+   "quotes_unverified": [
+    "Without resetting, the fluctuations of $X_{\\max}(t)$ around the ballistic front edge $2\\gamma t$ occur on the same $t^{1/3}$ scale as the density edge and are governed by the Tracy\u2013Widom distribution",
+    "In the presence of uniform-memory resetting... the asymptotic fluctuations of the rightmost fermion become Gaussian instead of Tracy\u2013Widom: memory resetting changes both the width and universality class of the edge fluctuations."
+   ],
+   "grounded": true,
+   "id": "2026-W48-7",
+   "red_team": {
+    "concerns": [
+     "The proposal describes a purely statistical diagnostic test of market dynamics rather than a tradeable strategy with a direct mechanism for generating profit after costs.",
+     "The analogy from theoretical physics to financial markets is highly speculative, and even if the hypothesized statistical properties were observed, the card does not bridge this finding to a concrete trading rule that could overcome trading costs.",
+     "The engine's binding constraint is the cost of trading, and this proposal does not define an 'effect' that could be eaten by costs, nor does it demonstrate how it would lead to an edge that survives these costs."
+    ],
+    "fatal": "The proposal is a purely statistical diagnostic test and does not constitute a tradeable strategy, which is the core focus of this trading engine's research.",
+    "kill": true,
+    "information": 4,
+    "value": 2,
+    "cost": 3,
+    "revised_test": ""
+   }
+  },
+  {
+   "identifier": "arXiv:2611.33802v1",
+   "url": "http://arxiv.org/abs/2611.33802v1",
+   "title": "BGPNP: A Non-Euclidean Gradient Projection Newton Pursuit Method for Sparsity-Constrained Optimization",
+   "field": "applied and numerical mathematics",
+   "via": "arXiv math.OC",
+   "read_depth": "full",
+   "triage": 3,
+   "claim": "A non-Euclidean gradient projection Newton pursuit method is proposed for solving sparsity constrained optimization problem via the Bregman distance. In financial portfolio optimization, sparsity constraints allow investors to select a limited number of assets, thereby reducing transaction costs and improving portfolio interpretability.",
+   "mechanism": "The BGPNP algorithm combines a Bregman gradient projection step (ensuring the iterates satisfy the sparsity constraint) and a Newton pursuit step (improving local convergence efficiency). This method provides an effective algorithmic framework for sparse optimization in non-Euclidean settings, allowing for efficient selection of a limited number of variables (assets in a portfolio) by minimizing an objective function, which can lead to reduced transaction costs.",
+   "source_concept": "Sparsity-constrained optimization via Bregman distance and Newton pursuit methods.",
+   "market_analogue": "The vector 'x' represents portfolio weights for a universe of instruments. The '||x||_0 <= s' constraint limits the number of actively traded instruments to 's'. The objective function 'f(x)' could be the portfolio variance (e.g., f(x) = 1/2 ||Ax||^2, where A is historical returns). The Bregman kernel function 'h(x)' (e.g., h_beta(x) = 1/2||x||^2 + 2*beta/3 ||x||_3/2^(3/2)) introduces a non-Euclidean geometry to the optimization problem, with 'beta' as a parameter that can influence performance.",
+   "hypothesis": "A portfolio of two instruments, selected monthly from the engine's 64 available instruments using the BGPNP algorithm to minimize the historical 20-day variance of portfolio returns (with the Bregman kernel h_beta(x) where beta=0.05), will achieve a higher Sharpe ratio after trading costs than a portfolio of two instruments selected by a standard Euclidean minimum variance optimization (equivalent to BGPNP with beta=0), or a random selection of two instruments.",
+   "test": "Data: Daily D1 bars (open, high, low, close) for all 64 instruments from 2014 to present. Null: The Sharpe ratio (net of costs) of the BGPNP-selected portfolio is not statistically significantly higher than that of the control groups. Procedure: 1. For each month, using the prior 20 days of daily returns for all 64 instruments, apply the BGPNP algorithm to solve 'min 1/2 ||Ax||^2' subject to '||x||_0 <= 2', where 'A' is the matrix of historical returns and 'x' is the vector of portfolio weights. 2. Use the Bregman kernel 'h_beta(x) = 1/2 ||x||^2 + 2*beta/3 ||x||_3/2^(3/2)' with 'beta=0.05'. The corresponding Bregman gradient step can be computed explicitly. 3. The resulting 'x' will have exactly two non-zero weights, identifying the two selected instruments. Normalize these weights to represent dollar allocations within the engine's risk limits. 4. Simulate holding these two instruments with their determined weights for the next month, applying measured trading costs (spreads, financing). 5. Repeat the process for a control group using BGPNP with 'beta=0' (which reduces to GPNP, a standard Euclidean minimum variance optimization with sparsity). 6. Repeat for a control group with two randomly selected instruments (weights also normalized). 7. Compare the annualized Sharpe ratios (net of costs) of the three strategies over the entire historical period. A 99th percentile random-sign null test will be used to assess significance. Failure: The BGPNP strategy's Sharpe ratio is not statistically significantly higher than the control groups, or its bootstrap interval includes zero. Run on history: Yes.",
+   "instruments": [
+    "ETHUSD",
+    "ADAUSD",
+    "BCHUSD",
+    "LTCUSD",
+    "AUDCAD",
+    "AUDNZD",
+    "EURCAD",
+    "EURGBP",
+    "USDSGD",
+    "All 64 broker instruments for selection"
+   ],
+   "horizon": "Monthly rebalancing",
+   "data": [
+    {
+     "what": "Daily D1 bars (open, high, low, close) for 64 instruments",
+     "status": "held",
+     "source": "broker"
+    },
+    {
+     "what": "Measured trading costs (spreads, financing)",
+     "status": "held",
+     "source": "engine facts"
+    }
+   ],
+   "expected_effect": "The BGPNP algorithm, by efficiently finding sparse solutions, will select a portfolio of two instruments that minimizes historical variance more effectively, leading to lower effective transaction costs and thus a higher net Sharpe ratio. The non-Euclidean geometry introduced by the Bregman distance may better capture the characteristics of financial returns compared to Euclidean methods.",
+   "evidence_quality": "Low. The paper provides strong theoretical convergence guarantees and numerical results validating the competitive performance of BGPNP for sparsity-constrained compressed sensing problems. However, the application to financial portfolio optimization is only mentioned as a potential use case without direct empirical demonstration or specific financial market results.",
+   "confidence": 0.6,
+   "quotes_verified": [
+    "A non-Euclidean gradient projection Newton pursuit method is proposed for solving sparsity constrained optimization problem via the Bregman distance.",
+    "Numerical experiments on sparsity-constrained compressed sensing problems validate the competitive performance of BGPNP compared with existing leading solvers.",
+    "The compressed sensing (CS) problem can be formulated as problem ( 1 ) with the objective function $\\displaystyle f(x)=f_{\\rm cs}(x)=\\frac{1}{2}\\|Ax-b\\|^{2},$ "
+   ],
+   "quotes_unverified": [
+    "In financial portfolio optimization, sparsity constraints allow investors to select a limited number of assets, thereby reducing transaction costs and improving portfolio interpretability [7, 14, 32].",
+    "BGPNP provides an effective algorithmic framework for sparse optimization in non-Euclidean settings.",
+    "For BGPNP, we employ the following Bregman kernel function $h_{\\beta}(x)=\\frac{1}{2}\\|x\\|^{2}+\\frac{2\\beta}{3}\\|x\\|_{3/2}^{3/2},\\,\\beta\\geq 0.$",
+    "Then $\\nabla h_{\\beta}(x)=x+\\beta\\,\\operatorname{sign}(x)\\odot\\sqrt{|x|}$ . Moreover, the inverse mapping of $\\nabla h_{\\beta}$ admits the explicit form $[\\nabla h_{\\beta}]^{-1}(y)=\\operatorname{sign}(y)\\odot\\left(\\frac{\\sqrt{\\beta^{2}+4|y|}-\\beta}{2}\\right)^{2}.$ Therefore, the corresponding Bregman gradient step can be computed explicitly without solving an additional nonlinear subproblem.",
+    "If $h(x)=\\frac{\\|x\\|^{2}}{2}$ , BGPNP reduces to the GPNP method as a special case.",
+    "The results suggest that small positive values such as $\\beta=0.005,\\ 0.01,\\ 0.05,\\ 0.1$ , and $0.1$ provide suitable choices for the subsequent comparisons."
+   ],
+   "grounded": true,
+   "id": "2026-W48-8",
+   "red_team": {
+    "concerns": [
+     "The source paper provides no empirical financial evidence; its application to portfolio optimization is purely speculative and untested in a financial context. The claim that 'non-Euclidean geometry may better capture the characteristics of financial returns' is an untested leap of faith.",
+     "The engine's binding constraint is the cost of trading, not prediction or optimization method. High holding costs (e.g., 20% p.a. for crypto longs) and spreads are likely to overwhelm any marginal benefit from a more sophisticated variance minimization, especially with only two assets. The 'reduction in transaction costs' from sparsity is primarily about reducing the *number* of assets, which is already severely constrained by the account's limits.",
+     "The proposed test selects from 'all 64 broker instruments'. However, the account's risk and margin limits restrict it to only 9 specific instruments (ETHUSD, ADAUSD, BCHUSD, LTCUSD, AUDCAD, AUDNZD, EURCAD, EURGBP, USDSGD). This makes the proposed test untradeable as written, as it could select instruments the engine cannot trade.",
+     "The sparsity constraint `||x||_0 <= 2` (selecting two instruments) is already a hard limit imposed by the engine's 'at most 2 positions' rule. Therefore, the primary benefit of a sparsity-constrained optimization algorithm (efficiently finding sparse solutions) is largely moot, as the engine is already forced into a sparse portfolio. The algorithm would not be 'reducing' transaction costs by limiting assets, but rather operating within an already tight constraint."
+    ],
+    "fatal": "The complete absence of empirical financial evidence in the source paper, combined with the engine's consistent finding that trading costs are the binding constraint, makes this idea too speculative. The proposed test is also untradeable due to instrument selection constraints.",
+    "kill": true,
+    "information": 1,
+    "value": 1,
+    "cost": 3,
+    "revised_test": ""
+   }
+  }
+ ],
+ "synthesis": {
+  "connections": [
+   "**Extreme Events and Tail Behavior:** Cards 2026-W48-1 (Applied Math - Distribution Deformation), 2026-W48-4 (Applied Math - Robust Optimization), and 2026-W48-7 (Physics - Anomalous Front Propagation) all, from different scientific perspectives, address the statistical properties, modeling, or management of extreme events or tail behaviors. W48-1 provides a mathematical tool for precise tail preservation, W48-4 a framework for robust decision-making under severe scenarios, and W48-7 a physical model explaining extreme value distributions. While none yielded a tradeable strategy, their collective focus on understanding and managing rare, high-impact events points to a common underlying challenge in complex systems, including financial markets.",
+   "**Correlation and Dependence Structures:** Cards 2026-W48-2 (Mathematics - FDR Bound) and 2026-W48-6 (Mathematics - R/S Test for Long Memory) both highlight the critical role of correlation and dependence. W48-2 examines how slowly decaying correlations between test statistics impact the reliability of multiple hypothesis testing, while W48-6 focuses on detecting long-range dependence within time series. This common thread underscores the importance of accurately characterizing the dependence structure in financial data for both valid statistical inference and identifying potential predictive signals."
+  ],
+  "belief_updates": [
+   "The engine should strengthen its belief that novel mathematical frameworks, statistical diagnostics, and general optimization techniques, while intellectually stimulating, rarely translate directly into profitable trading strategies *after accounting for realistic trading costs*. This is a consistent finding across multiple red-team verdicts (2026-W48-2, 2026-W48-5, 2026-W48-6, 2026-W48-8).",
+   "The engine should reinforce its understanding that purely statistical diagnostic tests (e.g., for long memory, event processes, or extreme value distributions) are not valuable for its primary objective if they do not provide a clear, testable path to a tradeable edge that can overcome transaction costs (2026-W48-2, 2026-W48-5, 2026-W48-6, 2026-W48-7).",
+   "The engine should maintain its skepticism that general optimization frameworks, even sophisticated ones like Multi-Fidelity Bayesian Optimization, will inherently lead to profitable strategies unless the underlying objective function and strategy explicitly account for and aim to overcome the binding constraint of trading costs. This is evidenced by the contradiction of hypothesis 2026-W48-3 by Audit A01."
+  ],
+  "next_steps": [
+   {
+    "id": "2026-W44-2",
+    "why": "The red-team verdicts consistently identify trading costs as the primary barrier to profitability for new ideas. This queued item directly addresses optimal execution, which is a key mechanism for mitigating these costs. Prioritizing research into cost reduction is essential given the engine's current challenges."
+   },
+   {
+    "id": "2026-W48-3",
+    "why": "While the specific hypothesis for card 2026-W48-3 was contradicted, the Multi-Fidelity Bayesian Optimization framework itself is a powerful tool for efficient parameter optimization. The failure likely lies in the strategy or objective function rather than the optimization method. The engine should explore applying this framework to optimize strategies where trading costs are explicitly integrated into the objective function, or to optimize parameters that inherently aim to reduce costs (e.g., trade frequency, position sizing)."
+   },
+   {
+    "id": "2026-W48-8",
+    "why": "The concept of sparsity from card 2026-W48-8, though killed in its specific application, holds promise for managing complexity and potentially reducing costs by limiting the number of actively traded instruments. Instead of general portfolio optimization, the engine could investigate applying sparsity constraints to the *selection of strategies* or *instrument subsets* that are most likely to yield profit after costs, thereby focusing resources and potentially improving liquidity management."
+   }
+  ],
+  "gaps": [
+   "The most significant gap is the consistent lack of ideas that explicitly model, account for, or directly aim to reduce trading costs from their inception. Most proposed ideas are statistical or optimization techniques that are then applied to financial data, only to be killed when costs are considered.",
+   "There is a persistent gap in identifying truly novel sources of tradeable edge that are robust enough to overcome the significant hurdle of transaction costs, rather than just identifying statistical phenomena or optimizing existing, unprofitable strategies."
+  ]
+ }
+}
