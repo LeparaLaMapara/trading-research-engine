@@ -1,5 +1,5 @@
 {
- "updated": "2026-W48",
+ "updated": "2026-W49",
  "items": [
   {
    "id": "2026-W40-1",
@@ -332,6 +332,19 @@
    "why_killed": "The binding constraint is the cost of trading, not prediction. High costs (especially for crypto longs) have consistently killed similar ideas, and there's no evidence this particular ML approach would overcome that. The paper's theoretical benefits are not shown to translate to real-world financial profitability after costs, and prior ML attempts on this instrument have failed."
   },
   {
+   "id": "2026-W49-2",
+   "week": "2026-W49",
+   "status": "killed",
+   "title": "Detecting Multiple Structural Shifts in Gaussian Mixture Time Series with Copula-Based Markov Models",
+   "field": "statistics",
+   "source": "arXiv:2612.05099v1",
+   "url": "http://arxiv.org/abs/2612.05099v1",
+   "hypothesis": "Restricting the E07 20-day trend strategy on ETHUSD to operate only within regimes identified by BB1-GMM PELT as having stable positive serial dependence yields a higher net Sharpe ratio than the unconditional E07 strategy out-of-sample.",
+   "test": "Run BB1-GMM PELT segmentation on ETHUSD D1 bars (2017-2026). Measure E07 performance in detected stable versus shift regimes, comparing against 1,000 random changepoint shuffles (null) at the 99th percentile, incorporating broker spread and financing costs, runnable entirely on historical data.",
+   "priority": 1.5,
+   "why_killed": "Global PELT changepoint detection is retrospective and introduces fatal lookahead bias."
+  },
+  {
    "id": "2026-W42-1",
    "week": "2026-W42",
    "status": "killed",
@@ -434,6 +447,19 @@
    "test": "Cheapest test, run on history only, with no live slot. Data: broker D1 bars for ETHUSD, LTCUSD, BCHUSD and ADAUSD, held from about 2017. Exchange holiday calendars for the main EU and APAC venues are free, for example the exchange_calendars package. Build the joint-closure weekday dummy, then regress |r_t| on it with month-year fixed effects. Run the test twice: once on 21:00 UTC broker bars and once on bars re-aggregated to the UTC calendar day from held ticks or H1 data. Null: closure-date mean |r| equals the mean of randomly drawn non-closure weekdays from the same year. Use 10,000 permutations and count the result as passing only beyond the 99th percentile. Failure: no reduction of at least 15% of mean |r| on ETHUSD, or a reduction present only in pre-2022 years. Even a pass only licenses a conditioning variable for a later pre-registered rule. With about 6 events a year, it is as underpowered as E12 for any standalone trade. It must also be counted toward N=307.",
    "priority": 1.0,
    "why_killed": "No path to P&L or cost reduction on this account. It is a volatility-size fact with no direction. CFDs cannot sell volatility, and there is no live rule whose stops or sizing it could condition. The available data also lies inside the paper's own sample, so even a pass would be a re-measurement, not new evidence."
+  },
+  {
+   "id": "2026-W49-3",
+   "week": "2026-W49",
+   "status": "killed",
+   "title": "Factors as Transmission Patterns",
+   "field": "economics",
+   "source": "arXiv:2612.03805v1",
+   "url": "http://arxiv.org/abs/2612.03805v1",
+   "hypothesis": "There is nothing testable here for our trading engine: macroeconomic network autoregressions estimated via Lasso on monthly industrial production do not translate to tradeable edges in daily crypto or FX retail CFDs after accounting for broker spreads, financing costs, and low signal-to-noise ratios, aligning with the total failure of multi-asset linear forecasting models in E10.",
+   "test": "Not applicable; no live test is warranted given that prior multi-asset linear screening (E10) across 431 trials produced zero passing strategies.",
+   "priority": 1.0,
+   "why_killed": "Inapplicable to retail CFD execution and fully redundant with E10."
   },
   {
    "id": "crypto-funding-3",
@@ -826,6 +852,19 @@
    "why_killed": "The idea is not a trading strategy or a financial hypothesis; it is an applied mathematics framework for long-term energy infrastructure planning, and its core concepts and solutions do not transfer to financial trading."
   },
   {
+   "id": "2026-W49-6",
+   "week": "2026-W49",
+   "status": "killed",
+   "title": "Underreaction to Economic Narratives",
+   "field": "quantitative finance",
+   "source": "doi:10.1093/rof/rfag058",
+   "url": "https://doi.org/10.1093/rof/rfag058",
+   "hypothesis": "Nothing testable here. The paper constructs cross-sectional equity portfolios based on stock-level narrative betas derived from decades of media articles, which cannot be mapped to our available FX and crypto CFD instruments due to the lack of equity universe and media-processing infrastructure for 55 narrative series.",
+   "test": "None",
+   "priority": 0.2,
+   "why_killed": "Completely incompatible with our restricted asset universe (FX and crypto CFDs only) and lacks the required unstructured media data infrastructure."
+  },
+  {
    "id": "2026-W40-5",
    "week": "2026-W40",
    "status": "ungrounded",
@@ -835,6 +874,45 @@
    "url": "http://arxiv.org/abs/2609.31870v1",
    "hypothesis": "",
    "test": "",
+   "priority": 0.0,
+   "why_killed": null
+  },
+  {
+   "id": "2026-W49-1",
+   "week": "2026-W49",
+   "status": "ungrounded",
+   "title": "Decision-Focused Covariance Hybrid for Portfolio Optimization",
+   "field": "mathematics",
+   "source": "arXiv:2611.35766v1",
+   "url": "http://arxiv.org/abs/2611.35766v1",
+   "hypothesis": "Nothing testable here.",
+   "test": "n/a",
+   "priority": 0.0,
+   "why_killed": null
+  },
+  {
+   "id": "2026-W49-4",
+   "week": "2026-W49",
+   "status": "ungrounded",
+   "title": "Probabilistic forecasting with exogenous predictors and tempered fractional dynamics",
+   "field": "economics",
+   "source": "arXiv:2612.00749v1",
+   "url": "http://arxiv.org/abs/2612.00749v1",
+   "hypothesis": "Nothing testable here: ARTFIMA-X models exploit strong deterministic seasonal and calendar regularities present in retail sales and electricity demand, which are absent in speculative financial asset prices (ETHUSD, FX crosses), and any minor statistical forecasting gains are wiped out by IC Markets trading costs.",
+   "test": "Not applicable; no test will be run as financial time series lack the deterministic seasonal structures required by this model, and transaction costs prevent marginal forecasting accuracy improvements from translating into net trading profits.",
+   "priority": 0.0,
+   "why_killed": null
+  },
+  {
+   "id": "2026-W49-5",
+   "week": "2026-W49",
+   "status": "ungrounded",
+   "title": "Systemic Correlation by Simple Counting",
+   "field": "economics",
+   "source": "arXiv:2611.36747v1",
+   "url": "http://arxiv.org/abs/2611.36747v1",
+   "hypothesis": "Nothing testable here. The paper is an econometric study on measuring systemic correlation in equity indices (S&P 500) and provides no trading strategy or predictive signal for our affordable instruments (ETHUSD, ADAUSD, BCHUSD, LTCUSD, AUDCAD, AUDNZD, EURCAD, EURGBP, USDSGD).",
+   "test": "None",
    "priority": 0.0,
    "why_killed": null
   }
