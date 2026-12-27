@@ -1,0 +1,368 @@
+{
+ "tag": "2026-W52",
+ "stats": {
+  "harvested": 796,
+  "by_field": "139 applied and numerical mathematics, 91 computer science, 114 economics, 10 foundations, 23 mathematical and computational economics, 104 mathematics, 88 physics, 159 quantitative finance, 68 statistics",
+  "eligible": 5,
+  "full_text": 2,
+  "spend": "$4.10 over 39 calls"
+ },
+ "cards": [
+  {
+   "identifier": "arXiv:2612.40567v1",
+   "url": "http://arxiv.org/abs/2612.40567v1",
+   "title": "Leave-One-Out Testing by Betting",
+   "field": "mathematics",
+   "via": "arXiv math.ST",
+   "read_depth": "truncated at 120000 chars of 137341",
+   "triage": 3,
+   "claim": "For a fixed sample of independent payoffs bounded below by -a and above by b, betting on each observation with a stake computed from all the other observations (LOOT-Bets) gives an order-free test of 'mean = 0' against 'mean > 0' with exact size and the best worst-case power. If only the lower bound is known, a randomized version of the Zhu\u2013Duchi test (ZD-rand) is valid and admissible but cannot have exact size. Inverting the test gives exact confidence intervals for a bounded mean. In the author's simulations these were narrower than three competing methods in every setting tried. This is a statistics result, not a market result.",
+   "mechanism": "Under the null, each payoff has conditional mean zero given the others, so any bet computed from the others gains nothing in expectation. Final wealth times alpha is therefore a valid rejection probability. The optimal stake on each observation is the smaller of two: an 'all-in' bet (the worst payoff wipes out the wealth) and a 'just-enough' bet (the best payoff brings the wealth exactly to 1/alpha). Randomization uses wealth that falls short of 1/alpha instead of discarding it.",
+   "source_concept": "Fixed-sample testing by betting for the mean of bounded independent observations (LOOT-Bets, and ZD-rand when the upper bound is unknown), plus the exact confidence interval obtained by inverting it.",
+   "market_analogue": "Each observation c_i is one closed trade's net return measured in units of the risk per trade (R), after spread, commission and swap. The lower bound a is the largest possible loss per trade. That is about the stop distance, but crypto weekend gaps can go through stops, so a has to be a true worst case, not the worst loss seen. The upper bound b can be imposed honestly by capping each trade's return at b: capping only lowers the mean, so rejecting 'capped mean <= 0' still implies the true mean is positive. Alpha must be the register-deflated level, not 0.05. The analogy predicts a sharper accept/reject decision on a rule's per-trade mean than a bootstrap gives, for the same number of trades. It could be wrong in three places. First, trades are not independent and do not share a common mean: E07's edge sits in 2018\u20132022, so heterogeneous means cut power. Second, a loose a (gap risk) cuts power sharply. Third, the decision depends on a random draw, which must be fixed before the data are seen.",
+   "hypothesis": "This is a measurement tool, not an edge, so it proposes no tradeable rule. Testable claim: on the per-trade net R series of the demoted rules (E07 ETHUSD trend; E08 USDSGD trend), with a set to a pre-registered worst-case loss, each trade's return capped at a pre-registered b, and alpha = 0.01 deflated for N = 307, LOOT-Bets will give a rejection probability alpha\u00b7W well below 1 for E08 and for E07's post-September-2022 trades. That would agree with A01's demotions. If the test instead rejects with probability 1 on E08, or on E07 post-2022, its independence and bound assumptions are not matching this engine's data, and it should not be used as a promotion gate.",
+   "test": "History only, no live slot, and it does not use an experiment slot because it tests a method, not a rule. Steps: (1) Rebuild the closed-trade lists for E07 (full sample, before and after September 2022) and for E08 from held D1 bars with measured costs, and express each trade in R. (2) Pre-register a (the stop distance times a gap multiplier, set from the worst historical gap, not the worst trade), b (the cap), alpha (deflated for N = 307), and U as a hash-derived uniform, all before computing anything. (3) Compute LOOT-Bets wealth with the capped b. Also compute ZD-rand, which needs only the lower bound. (4) Compare with A01's bootstrap and random-sign results. Null: mean net R per trade <= 0. Calibration check: run the same pipeline on 2,000 sign-randomized copies of each trade list. The rejection rate must not exceed alpha; if it does, the independence assumption fails for these trades and the tool is rejected. Failure of the tool also means: it rejects where the bootstrap shows 28% of resamples at or below zero (E08), or it has no power even on E07's 2018\u20132022 trades. This overlaps the queued anytime-valid promotion-test idea; this is the fixed-sample complement. Run them together, not as separate slots.",
+   "instruments": [
+    "ETHUSD",
+    "USDSGD"
+   ],
+   "horizon": "Per closed trade (days to weeks, as in the 20-day trend rules); the analysis is retrospective.",
+   "data": [
+    {
+     "what": "Broker D1 bars for ETHUSD and USDSGD with measured spread, commission and swap",
+     "status": "held",
+     "source": "IC Markets cTrader broker bars"
+    },
+    {
+     "what": "Closed-trade lists for E07/E08 as used in audit A01",
+     "status": "held",
+     "source": "engine experiment records"
+    },
+    {
+     "what": "LOOT-Bets reference implementation",
+     "status": "free",
+     "source": "https://github.com/bremen79/LOOT-Bets (as stated in paper)"
+    }
+   ],
+   "expected_effect": "No new edge. The expected result is agreement with A01: no rejection for E08 or for E07 after 2022, and possibly little power at a deflated alpha with only tens of trades. The value would be a gate with exact or valid size that does not depend on trade order, if the calibration check passes.",
+   "evidence_quality": "Strong as mathematics: proofs of exact size, admissibility and best worst-case power under independence and bounded payoffs. Simulation evidence covers synthetic i.i.d. laws only, with nothing on financial data. Whether the conditions hold for trade returns (independence, a true lower bound) is untested.",
+   "confidence": 0.15,
+   "quotes_verified": [
+    "Testing by betting turns a hypothesis test into a game: the bets cannot gain money in expectation under the null hypothesis, so a large final wealth is evidence against it.",
+    "Instead, I consider the case in which the whole sample is available at once and the goal is to test if independent observations have mean zero, against a positive mean.",
+    "Without a known upper bound on the payoffs, no nontrivial symmetric test can have an exact size.",
+    "These bets are fair if each payoff has mean zero given all the other ones.",
+    "The main limitation of my approach is that the decision depends on an independent uniform draw.",
+    "So, two people can obtain different intervals from the same data, and the coverage is an average over both the data and the draw.",
+    "LOOT-Bets has a smaller mean width than the three randomized methods in all the settings",
+    "The test of Zhu and Duchi (2026) is a deterministic alternative, at the cost of a smaller power."
+   ],
+   "quotes_unverified": [],
+   "grounded": true,
+   "id": "2026-W52-1",
+   "red_team": {
+    "concerns": [
+     "Costs: not applicable. The card proposes no trade, so spread, swap and rollover cannot kill it. Equally, it cannot add a dollar of edge to an account that has no live rule.",
+     "Near-duplicate of the queue. It overlaps the queued anytime-valid promotion-test card ('Can We Stop the Backtest Yet?'), the exposure-matched-null card and the XAI audit card. All of these are gate methodology. The card itself says it should share a slot, so it must not take its own.",
+     "Circular validation. The 'expected' outcome is agreement with A01 on rules already demoted, and the 2018\u20132022 / post-September-2022 split was chosen after A01 found it. Reproducing a known verdict on two hand-picked series says almost nothing about the tool's size or power.",
+     "The calibration check is broken. Sign-randomizing each trade makes the payoffs exactly mean-zero and symmetric conditional on the others, by construction. Under that null LOOT-Bets is valid whatever the serial dependence, so the check will pass trivially and cannot detect the independence failure it claims to test. A dependence-preserving null is needed, such as demeaned block resamples or exposure-matched random-entry trades on the same bars.",
+     "Heterogeneous means. The proofs need each payoff to have mean zero given the others. A rule with +edge in one regime and -edge in another can have an average of zero and still be rejected. That makes the gate anti-conservative for the question we actually ask, the average per-trade mean. E07's full sample is exactly this case.",
+     "Power at our alpha is likely nil. E07 has only tens of trades, alpha is deflated for N = 307 (on the order of 1e-4 or smaller), a is loose because of gap risk, and b is capped. Non-rejection is then nearly guaranteed and uninformative. Even E07's 2018\u20132022 trades may not reject, and the card would count that as tool failure. A power study is needed before any real data are touched.",
+     "Randomized decisions are a poor fit for a promotion gate. Two runs can disagree. Report alpha\u00b7W as a deterministic e-value, or use deterministic Zhu\u2013Duchi, and fix the hash-derived U in advance only if a randomized rule is kept.",
+     "Bounds must be fixed beforehand. a should come from the worst gap through a stop on the broker series, and b is a cap. Capping is valid, since it only lowers the mean, but choosing b after seeing the trades would be a forking path.",
+     "Two positions at once and overlapping market exposure break independence across instruments. The tool must be applied per rule, not pooled.",
+     "Paper evidence: proofs are solid, but there are only i.i.d. simulations, no financial data and no replication. That is fine for a statistics tool, but it means the financial-data conditions are entirely our test."
+    ],
+    "fatal": null,
+    "kill": false,
+    "information": 2,
+    "value": 2,
+    "cost": 1,
+    "revised_test": "Run inside the queued anytime-valid promotion slot, not as a new slot. Register the following before computing anything: a = stop distance \u00d7 the worst historical gap-through-stop multiplier on the broker's ETHUSD and USDSGD series; b = 3R cap; deflated alpha for N = 307; output = alpha\u00b7W as an e-value, with deterministic Zhu\u2013Duchi alongside.\n\n(1) Size, before looking at any real verdict. Build 20,000 synthetic trade lists at the real E07 and E08 trade counts by block-resampling their trades with dependence preserved and demeaned to 0. Add a regime case: first half +x, second half -x, average 0. Measure rejection at nominal 0.01 and 0.05, where size can actually be estimated. The tool is rejected if size exceeds nominal by more than its Monte Carlo error in either case.\n\n(2) Power. Use the same resampling shifted to +0.1R, +0.25R and +0.5R mean per trade, at the deflated alpha. Compare LOOT-Bets, ZD and block bootstrap. Adopt as a gate only if size holds and LOOT-Bets has higher power than the block bootstrap at equal size. If power at +0.25R with n \u2264 60 is below 20% for every method, record that our register makes per-trade-mean gates powerless at these sample sizes, and stop.\n\n(3) Only if the tool is adopted, compute e-values once on E07 (full, pre- and post-September 2022) and on E08. Report these as descriptive only. They cannot promote anything, because audits only demote."
+   }
+  },
+  {
+   "identifier": "doi:10.21314/jcf.2016.322",
+   "url": "https://doi.org/10.21314/jcf.2016.322",
+   "title": "The probability of backtest overfitting",
+   "field": "foundations",
+   "via": "classic 'backtest overfitting'",
+   "read_depth": "abstract",
+   "triage": 3,
+   "claim": "The paper claims no market effect. It is a methodology paper. It says hold-out validation is unreliable for investment backtests. It proposes a framework to estimate the probability of backtest overfitting (PBO), implemented as combinatorially symmetric cross-validation (CSCV), and says CSCV gives reasonable PBO estimates on several examples. The abstract reports no effect sizes, costs or instruments.",
+   "mechanism": "When many strategy configurations are tried on the same history, the one that looks best in-sample is partly selected for noise. CSCV splits the trial-by-time performance matrix into blocks. For every symmetric split into an in-sample half and an out-of-sample half, it picks the in-sample winner and records where that winner ranks out of sample. PBO is the share of splits in which the in-sample winner ranks below the out-of-sample median. A high PBO means the selection procedure picks noise.",
+   "source_concept": "Combinatorially symmetric cross-validation and the probability of backtest overfitting: a statistic about a strategy-selection process, not about a market.",
+   "market_analogue": "Applied to the engine's own search experiments. Each 'trial' is one candidate rule's net daily return series, and the 'selection' is choosing the best rule by in-sample net Sharpe. Examples are E15's 10,944 hourly rules on ETH/BTC and E10's 431 family-by-instrument trials. PBO would be a pre-vault gate that flags searches whose winners are probably noise.",
+   "hypothesis": "There is no tradeable market hypothesis here. The only testable claim is about the engine's process: CSCV-PBO, computed only on the in-sample years, predicts which searches fail. Prediction: E15's grid (ETHUSD/BTCUSD, 2017-2022, net of measured spread) gives PBO > 0.5, and so does E10's TSMOM grid on the affordable instruments (ETHUSD, ADAUSD, BCHUSD, LTCUSD, AUDCAD, AUDNZD, EURCAD, EURGBP, USDSGD), both consistent with their observed failures. Falsified as a useful gate if these searches show PBO < 0.2 even though all their vault or out-of-sample results failed. In that case CSCV adds nothing over the sealed vault and the deflated Sharpe with N=307.",
+   "test": "History only, no live slot and no programme slot needed. It is a tooling check, not a strategy. Rebuild the net daily return matrices that E15 and E10 already produced from held broker bars and ticks. Split 2017-2022 (E15) or 2015-2022 (E10) into S=16 time blocks and run CSCV over all 12,870 half-splits. Null: PBO is about 0.5 for pure noise selection, which can be calibrated by running CSCV on random-sign versions of the same matrices. Failure means PBO for the real grids is not clearly above the noise calibration, or is low despite the known vault failures. Either way it gives no trade. At best it becomes a cheap screen to run before any future search spends a vault.",
+   "instruments": [
+    "ETHUSD",
+    "AUDCAD",
+    "AUDNZD",
+    "EURCAD",
+    "EURGBP",
+    "USDSGD",
+    "ADAUSD",
+    "BCHUSD",
+    "LTCUSD"
+   ],
+   "horizon": "Not a trading horizon. Diagnostic on daily or hourly rule returns over the in-sample years.",
+   "data": [
+    {
+     "what": "Broker hourly/D1 bars and top-of-book ticks used to rebuild E15 and E10 trial return matrices net of measured costs",
+     "status": "held",
+     "source": "broker cTrader history"
+    },
+    {
+     "what": "Perpetual funding and swap rates for financing costs in rebuilt net returns",
+     "status": "held",
+     "source": "data_ext/fetch.py, broker swap schedule"
+    }
+   ],
+   "expected_effect": "No P&L effect. Expected PBO well above 0.5 on the past searches, which would merely confirm what the vaults already showed. Value is limited to screening future searches more cheaply. It overlaps with queued audit items (exposure-matched nulls, anytime-valid promotion tests) and with the existing deflated-Sharpe-at-N=307 rule.",
+   "evidence_quality": "Abstract only. Methodological claim with no market results, no numbers and no instruments in the text read. The claim that hold-out is unreliable sits in tension with the engine's sealed-vault design, but the abstract gives no evidence to weigh. The engine's binding constraint is cost, not undetected overfitting: E13 to E15 already failed honestly in their vaults.",
+   "confidence": 0.1,
+   "quotes_verified": [
+    "Standard statistical techniques designed to prevent regression overfitting, such as hold-out, tend to be unreliable and inaccurate in the context of investment backtests.",
+    "We propose a general framework to assess the probability of backtest overfitting (PBO).",
+    "We illustrate this framework with specific generic, model-free and nonparametric implementations in the context of investment simulations; we call these implementations combinatorially symmetric cross-validation (CSCV).",
+    "We show that CSCV produces reasonable estimates of PBO for several useful examples."
+   ],
+   "quotes_unverified": [],
+   "grounded": true,
+   "id": "2026-W52-2",
+   "red_team": {
+    "concerns": [
+     "The card claims no market effect, so it cannot make money directly. Its only possible value is as a process gate that saves a sealed vault from being spent on a noise search. For an 85 dollar account whose binding constraint is cost, not undetected overfitting, that value is small and indirect.",
+     "The proposed validation has no positive control. Every search it would score (E10, E13, E14, E15) already failed. A PBO above 0.5 on all of them would be reached knowing the outcome and could not show the gate separates good searches from bad ones. With zero vault successes, PBO cannot be shown to discriminate on real history alone. A planted-signal control is needed.",
+     "PBO is rank-based, so the stated falsifier misfires. If one corner of a grid loses less after costs (fewer trades, ETH's tighter relative spread versus BTC, or the same hours consistently cheaper), the in-sample winner keeps its rank out of sample. PBO then comes out low even though the winner loses money in absolute terms and fails the vault. 'PBO < 0.2 despite vault failure' would then reflect cost structure, not a useless tool. The test must also record the paper's companion statistics: performance degradation and probability of loss.",
+     "CSCV treats the S time blocks as exchangeable, which is a stationarity assumption. The engine's failures are often regime decay: the European fix pattern was real in the 2000s and gone now (E11, E13), and the ETH trend made its edge in 2018 to 2022 only (A01). In-sample CSCV over 2017 to 2022 cannot see decay after 2022, so a low PBO followed by a vault failure is an expected outcome, not a refutation.",
+     "It partly overlaps with queued process items: anytime-valid promotion tests, exposure-matched or random-sign nulls, and the policy-value audit. It also overlaps with the existing deflated Sharpe at N=307. Its distinct contribution is narrow: a screen run before the vault on the selection step alone.",
+     "E10's 431 trials are heterogeneous (six families across 60 instruments), not one tuning grid. 'Pick the best by in-sample Sharpe' across unrelated instruments is a different selection process from E15's grid, so pooling it in one PBO is loose. Score each family by itself.",
+     "Minor data error: the financing on crypto CFDs is the broker swap (longs about 20% a year, shorts nothing), not perpetual funding. The rebuilt return matrices must use broker swap.",
+     "Evidence quality is from the abstract only. The source paper validates CSCV mostly on simulated examples, which is reasonable for a method. The method is widely used, but critics note it has low power and ignores serial dependence within blocks. Out-of-sample market evidence after costs does not apply to this kind of paper."
+    ],
+    "fatal": null,
+    "kill": false,
+    "information": 2,
+    "value": 1,
+    "cost": 2,
+    "revised_test": "Tooling check only, no trading programme slot. Pre-register: (1) Calibration. On random-sign versions of the E15 net hourly-rule matrix (ETHUSD/BTCUSD, 2017-2022, broker spread plus swap) and of each E10 family matrix, CSCV with S=16 must give a PBO median within 0.45 to 0.55 across 200 null draws. (2) Power. Plant a known edge in 1, 10 and 100 random columns: gross Sharpe 0.5 and 1.0 annualised, after costs. Record PBO, the degradation slope (in-sample versus out-of-sample Sharpe) and the probability that the out-of-sample Sharpe of the in-sample winner is below 0. The gate counts as usable only if PBO is below 0.2 and the probability of loss is below 0.3 at Sharpe 1.0 with 10 or more planted columns. (3) Application. Compute PBO, the degradation slope and the probability of loss on the in-sample years of E13, E14, E15 and each E10 family separately. Record whether all three statistics would have flagged each search before its vault. Adopt CSCV as a mandatory pre-vault screen only if steps 1 and 2 pass and the probability of loss flags every real search that later failed its vault. PBO alone is not enough, because it is rank-based and blind to uniform cost drag and to decay after the sample. Otherwise record CSCV as adding nothing beyond the deflated Sharpe at N=307 and the sealed vault."
+   }
+  },
+  {
+   "identifier": "doi:10.1017/s0022109026103408",
+   "url": "https://doi.org/10.1017/s0022109026103408",
+   "title": "Machine Forecast Disagreement in the Cryptocurrency Market",
+   "field": "quantitative finance",
+   "via": "top venue",
+   "read_depth": "abstract",
+   "triage": 2,
+   "claim": "The paper builds a crypto-level measure of disagreement, 'machine forecast disagreement' (MFD), from the spread of return forecasts made by many ML models that all use the same data. It reports that coins with higher MFD have lower future returns in the cross section. It also reports that past returns are the main driver of MFD, and that the effect is stronger where limits to arbitrage or overpricing are larger. The abstract gives no effect size, holding horizon, universe size or cost treatment.",
+   "mechanism": "This is Miller's overpricing argument. When investors disagree and shorting is constrained, prices reflect the optimists, so high-disagreement coins are overpriced and later fall. Because the effect is stronger where limits to arbitrage are high, it probably sits in small, illiquid, hard-to-short coins. The broker does not offer those, or offers them only at high cost. Short crypto CFDs here pay no swap, so this engine can take the short side cheaply, but only on large coins where the mispricing should be weakest.",
+   "source_concept": "Cross-sectional dispersion of ML return forecasts across simulated investors, used as a disagreement and overpricing signal (Miller 1977).",
+   "market_analogue": "Rank the broker's crypto CFDs each week by the dispersion of next-week return forecasts from an ensemble of different simple models, all fit on the same past-return and volatility features. Short the highest-disagreement coin.",
+   "hypothesis": "Universe: broker crypto CFDs with D1 history (the 8-coin set from E06), 2018 to 2026. Signal: dispersion of 1-week-ahead return forecasts from a fixed ensemble of at least 20 heterogeneous models trained on past returns only. Trade: short the top-MFD coin among ETHUSD, ADAUSD, BCHUSD and LTCUSD for one week. Net of measured spread, and with no swap because the position is short, this will earn a mean weekly return above the 99th percentile of randomly chosen-coin weekly shorts. It will remain positive after controlling for 1-week reversal and 1-month momentum, which E10 already screened.",
+   "test": "History only; no live slot needed. (1) Pre-register the model ensemble, features, weekly rebalance at the 21:00 UTC D1 close and the 2018 to 2026 sample. (2) Compute MFD each week and form the short-top-MFD-coin series net of spread. Doubled spread is the stress case. (3) Null 1: 10,000 random-coin weekly shorts with the same costs. (4) Null 2: regress the weekly returns on E10's reversal and momentum signals and require the residual alpha to be positive. (5) Deflate the Sharpe for N=307 trials. Failure is any of: below the 99th-percentile random null; alpha that vanishes once past-return signals are controlled; fewer than most years positive; deflated Sharpe not significant. With only 4 to 8 coins the cross section is very thin, so a pass would itself need scrutiny. A null result is the expected outcome.",
+   "instruments": [
+    "ETHUSD",
+    "ADAUSD",
+    "BCHUSD",
+    "LTCUSD"
+   ],
+   "horizon": "weekly rebalance (assumed; the abstract states no horizon)",
+   "data": [
+    {
+     "what": "Broker D1 bars for crypto CFDs",
+     "status": "held",
+     "source": "cTrader broker bars (D1 back to 2014 or later)"
+    },
+    {
+     "what": "Measured spreads and swap for crypto CFDs",
+     "status": "held",
+     "source": "engine cost measurements"
+    },
+    {
+     "what": "Broad crypto cross section (hundreds of coins) to replicate the paper's universe",
+     "status": "unavailable",
+     "source": "not held; broker offers only a handful of coins"
+    }
+   ],
+   "expected_effect": "Probably near zero on 4 to 8 large-cap coins. The abstract says the effect concentrates where limits to arbitrage are large, which is the opposite of the coins this account can trade. MFD is also driven mainly by past returns, so it may only repackage reversal or momentum, which E10 found had no edge here.",
+   "evidence_quality": "Abstract only. The paper reports a 'significantly negative relation' but no magnitudes, horizon, costs, universe or out-of-sample period. It is a peer-reviewed finance journal, but there is nothing to judge tradability after costs.",
+   "confidence": 0.1,
+   "quotes_verified": [
+    "Consistent with Miller\u2019s argument, we find a significantly negative relation between MFD and future cryptocurrency returns in the cross section.",
+    "Past return variables are the top drivers of MFD, suggesting that disagreement is strongly associated with information contained in past returns.",
+    "Moreover, the negative MFD\u2013return relation is stronger for cryptocurrencies with larger limits-to-arbitrage or more severe overpricing, highlighting the role of mispricing and limits-to-arbitrage.",
+    "Simulated investors use their individual models and a common data information set to form their individual return forecasts."
+   ],
+   "quotes_unverified": [],
+   "grounded": true,
+   "id": "2026-W52-3",
+   "red_team": {
+    "concerns": [
+     "Universe mismatch. The abstract says the MFD effect is strongest where limits to arbitrage and overpricing are largest, meaning small, illiquid, hard-to-short coins. The account can only short ETHUSD, ADAUSD, BCHUSD and LTCUSD, the large liquid coins where Miller-style overpricing should be weakest. The card itself expects near zero, so the analogy is decoration: the mechanism argues against the very instruments being tested.",
+     "The cross section is too thin. Picking 1 short from 4 coins each week has almost no power. The random-coin null has only 4 outcomes per week. Over about 400 weeks, any 'pass' would mostly reflect which coin crashed hardest in 2018 or 2022, not disagreement. Broker D1 history for ADA, BCH and LTC may also start after 2018, shrinking it further.",
+     "It is probably a disguised variant of signals already rejected. The paper says past returns are the top drivers of MFD. E10 screened short-term reversal and time-series momentum on these instruments with 0 IN. The killed 'lottery-like demand' card was the same shape: rank the same 4 coins on a past-return statistic and short or long the extreme coin. Residualising on reversal and momentum would likely leave nothing.",
+     "Researcher degrees of freedom inflate N. The choice of '20+ heterogeneous models', their features, training windows and refit schedule is a large garden of forking paths. Each specification is a hidden trial against an already punishing N=307 deflation. The ensemble must also be trained strictly point-in-time (expanding window, no future data in hyperparameters), or the signal leaks.",
+     "Time-of-day confound and cost. Rebalancing at the 21:00 UTC D1 close puts every entry and exit in the rollover hour, when spreads widen about tenfold. Alt-coin CFD spreads are already far wider than ETH's. A weekly short is cheap on swap, but crossing a rollover-widened spread 104 times a year is not trivial on ADA and BCH.",
+     "A short-only single-coin book carries full crypto beta and is fighting a strong upward drift in most years. The random-coin null partly controls for this, but the 'most years positive' criterion will be dominated by market direction.",
+     "Evidence quality is weak. It is abstract only: no effect size, horizon, cost treatment, out-of-sample period or naive baseline, and no known replication. Nothing in the paper speaks to tradability after costs even in its own universe."
+    ],
+    "fatal": "The effect is claimed to live in high limits-to-arbitrage coins the broker does not offer. On the 4 tradable large caps the cross section is too thin to have power. And MFD is mainly a repackaging of past-return signals (reversal and momentum) that E10 already found worthless here. A test cannot pass the N=307 deflation honestly, and a null teaches nothing new.",
+    "kill": true,
+    "information": 1,
+    "value": 2,
+    "cost": 3,
+    "revised_test": ""
+   }
+  },
+  {
+   "identifier": "doi:10.1287/mnsc.2023.03419",
+   "url": "https://doi.org/10.1287/mnsc.2023.03419",
+   "title": "Mistaking Progress for Understanding: Exogenous Trends and the Illusion of Learning",
+   "field": "quantitative finance",
+   "via": "top venue",
+   "read_depth": "abstract",
+   "triage": 2,
+   "claim": "This is a behavioural-decision paper, not a market paper. It claims that a positive exogenous trend, combined with choosing only the options one expects to do well and seeing outcomes only for those, produces unwarranted confidence that one has found predictive cues, even when the cues are worthless. Testing configurations one expects to fail weakens the illusion. No market effect and no effect size after costs are claimed.",
+   "mechanism": "Outcomes improve over time for reasons unrelated to the cues. The decision maker keeps testing the configurations they believe in. Those tests coincide with the rising outcomes, so a spurious cue-outcome association appears. Negative testing (trying configurations expected to fail) exposes that they would have improved too.",
+   "source_concept": "Illusion of learning under an exogenous trend with a positive test strategy and selective outcome observation (behavioural experiments plus a formal model).",
+   "market_analogue": "In this engine the 'decision maker' is the research process itself. The exogenous trend is market drift, for example the ETH bull years of 2018 to 2022. The 'cues' are rule parameters and signals. 'Positive testing' means pre-registering only the rule variants we expect to work and judging them in the drifting sample. The audit A01 finding, that all of E07's edge sits in 2018 to 2022, is consistent with this story: it describes a structural source of overconfidence, not a tradeable market effect.",
+   "hypothesis": "Nothing new to test as a trading hypothesis. The paper offers no market effect to trade on ETHUSD, ADAUSD, BCHUSD, LTCUSD or the affordable FX crosses. The only transferable lesson is a research-process one: judge candidate rules against drift-matched and 'negative test' nulls. That is already covered by the queued exposure-matched-null audit ('Indistinguishable from Chance') and the Agent Policy-Value Audit, and E07 is already demoted.",
+   "test": "No new slot is warranted. If the lesson is folded into existing audits, it costs no live slot and runs on held history. For every candidate rule, also score the inverted-signal and randomly-assigned-cue variants over the same period with the same exposure. Failure means the candidate's net Sharpe is not above the 99th percentile of those drift-matched variants. This is the same null as the queued exposure-matched audit, so it should be merged there rather than registered separately.",
+   "instruments": [
+    "ETHUSD"
+   ],
+   "horizon": "daily (process audit only, no trading horizon)",
+   "data": [
+    {
+     "what": "Broker D1 bars for ETHUSD and the other affordable instruments",
+     "status": "held",
+     "source": "IC Markets cTrader broker bars"
+    }
+   ],
+   "expected_effect": "None for trading. As a process check, it is expected to show that rules found in trending samples do no better than drift-matched variants with worthless cues.",
+   "evidence_quality": "Abstract only. Lab experiments (six plus two conceptual replications) on human participants, plus a simulation. Strong as behavioural evidence, with zero direct evidence about prices or returns.",
+   "confidence": 0.0,
+   "quotes_verified": [
+    "We show that positive exogenous trends can do more than impede learning: they can create an illusion of learning\u2014unwarranted confidence that one understands which cues predict better outcomes.",
+    "This illusion can arise when decision makers preferentially select options they expect to perform well\u2014a positive test strategy\u2014and observe outcomes only for the options they select.",
+    "participants will test cue configurations they expect to produce better outcomes, observe better outcomes, and conclude that they have identified predictive cues",
+    "Encouraging positive testing strengthened the illusion, whereas encouraging negative testing attenuated it."
+   ],
+   "quotes_unverified": [],
+   "grounded": true,
+   "id": "2026-W52-4",
+   "red_team": {
+    "concerns": [
+     "No market hypothesis. The paper is lab behavioural evidence (human participants plus a simulation) with zero claims about prices, returns or costs. Questions about out-of-sample results, costs, a naive baseline or replication in markets do not apply because nothing tradeable is claimed.",
+     "The analogy does real work, but only as a research-process warning. An exogenous trend plus testing only the variants we believe in plus judging them in the drifting sample is close to what A01 found for E07: all its edge sat in the 2018 to 2022 ETH bull years and the later half was -0.04. That lesson has already been drawn. E07 and E08 are demoted, and any new rule must survive the same audit.",
+     "It is a disguised duplicate. The proposed check (a candidate's net Sharpe must beat the 99th percentile of drift- and exposure-matched variants with worthless cues) is the queued 'Indistinguishable from Chance' exposure-matched-null audit. The Agent Policy-Value Audit, which matches transition counts against no-skill rules, also overlaps.",
+     "The 'inverted signal' variant is a biased null on a drifting asset. In a bull sample, flipping a long-biased rule makes it short-biased, so it loses by construction and is too easy to beat. The paper's 'negative testing' point is better captured by exposure-matched shuffles that keep the net long or short share and holding times. The queued audit already does that, so it adds no new null.",
+     "Costs, data and lookahead are not binding: the check runs on held D1 bars. But it can only demote rules, and with no live rule and P1 fully spent there is nothing for it to demote that A01 did not already handle.",
+     "Using a slot would add one more counted trial toward N=307 with no possible tradeable payoff."
+    ],
+    "fatal": "Nothing tradeable to test. The only transferable lesson, judging rules against drift- and exposure-matched nulls, duplicates the queued exposure-matched-null audit ('Indistinguishable from Chance'). A01 already applied it to E07 and demoted it. At most, add a note to that queued card; do not register a separate slot.",
+    "kill": true,
+    "information": 1,
+    "value": 1,
+    "cost": 1,
+    "revised_test": ""
+   }
+  },
+  {
+   "identifier": "arXiv:2612.30107v2",
+   "url": "http://arxiv.org/abs/2612.30107v2",
+   "title": "When Shared Inputs Prevent Heavy Tails from Slowing Model Selection: A Minimax Separation",
+   "field": "quantitative finance",
+   "via": "arXiv q-fin.RM",
+   "read_depth": "truncated at 120000 chars of 153817",
+   "triage": 3,
+   "claim": "When candidate models are ranked by Expected Shortfall (ES), evaluating all of them on the same inputs gives a faster minimax selection rate, sqrt(log K/n), than evaluating each on separately sampled inputs, (log K/n)^gamma with gamma < 1/2. The paper reports empirical gains on medical claims, LLM benchmarks and the choice among SPX one-day delta hedges. It claims no market return effect.",
+   "mechanism": "A shared loss component (for example, the same day's market move) cancels in same-input differences. The paired score differences then have bounded second moments even when individual losses are heavy-tailed. Without pairing, the selector must estimate each tail separately and faces a bias-variance trade-off from winsorization.",
+   "source_concept": "Common random numbers / paired evaluation for best-arm identification under a tail-risk criterion (Rockafellar-Uryasev ES), with minimax lower bounds.",
+   "market_analogue": "Inputs are trading dates. Candidate losses are the daily P&L of competing rule variants (exits, stops, sizing). The reference is a benchmark rule or the random-sign null. Synchronized evaluation means comparing variants on identical dates, which a backtest on one shared history already does by construction. The analogy is wrong in one important way: daily P&L is serially dependent and non-stationary, while the theory assumes i.i.d. sampling and fixed candidates.",
+   "hypothesis": "Nothing testable here as a market effect on ETHUSD, ADAUSD, BCHUSD, LTCUSD, AUDCAD, AUDNZD, EURCAD, EURGBP or USDSGD. The paper is about how to design evaluations, not about price behaviour. Its practical lesson is to compare candidate rules by date-paired differences rather than by separately estimated tail statistics. The engine's backtests on shared broker history are already paired by date. The engine's binding constraint is trading cost, not the statistical power to tell close candidates apart, and no current candidate has an edge worth ranking.",
+   "test": "No trading test is warranted. The only methodological check would run on history alone and cost no live slot. Confirm that the random-sign null and the block bootstrap in the audit compare the candidate and the null on identical dates, using paired daily differences. Failure would be finding that any comparison resamples the candidate and the benchmark independently. That check is engineering hygiene, not a hypothesis, and it does not add to N.",
+   "instruments": [],
+   "horizon": "n/a",
+   "data": [
+    {
+     "what": "Broker D1 bars for backtest P&L series (only for the methodological pairing check)",
+     "status": "held",
+     "source": "IC Markets cTrader history"
+    }
+   ],
+   "expected_effect": "None on returns. At most, sharper discrimination between near-identical rule variants by tail risk. That does not address the cost barrier that removed every edge found so far.",
+   "evidence_quality": "The theory is rigorous: matching minimax upper and lower bounds. The financial evidence is a single SPX hedge-selection experiment on OptionMetrics data, unrelated to the engine's instruments. The assumptions (i.i.d. inputs, fixed candidates, known moment bounds) do not hold for daily market P&L.",
+   "confidence": 0.0,
+   "quotes_verified": [
+    "Selecting among models with similar performance can require many evaluations, especially when rare large losses affect their ranking.",
+    "The slower minimax rate under independent sampling persists with bounded loss differences, even when the reference distribution and all population quantiles at the ES level are known.",
+    "At the same budget, sharing dates brings the selected hedge\u2019s ES closer, on average, to the lowest ES on the full panel.",
+    "These results suggest preserving input-level pairing when paired score differences have stronger moment bounds than marginal scores.",
+    "Our theory assumes fixed candidates and i.i.d. sampling.",
+    "Synchronization requires coordination and can reduce distinct inputs at a fixed budget."
+   ],
+   "quotes_unverified": [],
+   "grounded": true,
+   "id": "2026-W52-5",
+   "red_team": {
+    "concerns": [
+     "There is no market hypothesis. The card admits it predicts nothing about returns on any of the nine affordable instruments, so it cannot produce a tradeable rule and cannot use the one remaining P1 slot.",
+     "It aims at the wrong constraint. The engine's binding constraint is cost: 14 of 20 candidates had pre-cost edges that costs removed, and none was limited by statistical power. Faster selection among near-identical variants ranked by Expected Shortfall does not help when no variant survives costs.",
+     "Nothing is left to rank. After A01 the engine has no live rule, and E10 and E13 to E15 produced no forward candidates. A selection-efficiency result needs at least two candidates with edge to choose between.",
+     "The proposed action is already in place. Backtests on one shared broker history are date-paired by construction. The random-sign null applies random signs to the candidate's own dates, so it is paired too. The only plausible gap is a block bootstrap that resamples the candidate and the benchmark independently, and that is a code review, not research.",
+     "It overlaps the queue. Evaluation methodology for candidate rules is already covered by the queued anytime-valid promotion-test card ('Can We Stop the Backtest Yet?'), the exposure-matched null card and the policy-value audit card. This would be a fourth audit-methodology item.",
+     "The analogy is partly decoration. The theory assumes i.i.d. inputs and fixed candidates. Daily P&L is serially dependent and non-stationary, and the engine's candidates are chosen adaptively from a search counted at N = 307. The minimax rates do not carry over as stated.",
+     "The paper's evidence does not transfer. It has a single financial experiment (SPX one-day delta-hedge selection on OptionMetrics data), measures selection accuracy rather than out-of-sample trading P&L after costs, and shows no replication on CFD, FX or crypto instruments."
+    ],
+    "fatal": "The card contains no testable market effect, and the methodological lesson (date-paired comparison) is already how the engine's backtests and random-sign null work. Testing it cannot move the binding cost constraint and would duplicate methodology cards already queued.",
+    "kill": true,
+    "information": 1,
+    "value": 1,
+    "cost": 1,
+    "revised_test": ""
+   }
+  }
+ ],
+ "synthesis": {
+  "connections": [
+   "Mathematics (W52-1, testing by betting) and foundations (W52-2, probability of backtest overfitting) attack the same problem from opposite ends. W52-1 asks whether one rule's average trade is truly above zero. W52-2 asks whether choosing the best rule from a large search produced a real winner or a lucky one. Together they cover the two ways the engine can fool itself: noise within a single rule, and selection across many rules.",
+   "Quantitative finance (W52-4, illusion of learning) and foundations (W52-2) describe one mechanism. When a background trend lifts everything, such as ETH's 2018-2022 bull years, and the researcher tests only the variants expected to work, in-sample success looks like understanding. W52-4 explains why this happens. W52-2 would put a number on how often the in-sample winner is a fluke. A01's finding that all of E07's edge sits in 2018-2022 is the engine's own example of this.",
+   "Mathematics (W52-1) and quantitative finance (W52-5, paired evaluation under heavy tails) share a hidden weakness: both assume independent, identically distributed samples. The engine's trades and daily P&L are serially dependent and their means drift over time. Any statistical gate taken from either paper must first be checked against cases where the right answer is already known.",
+   "W52-1's betting construction and queue item 2026-W42-3 ('anytime-valid promotion tests') appear from the title to be the same family of method. W52-1 is the fixed-sample version, and W42-3 the version that lets you keep checking as data arrive. Running W52-1 first would show whether betting-style tests behave sensibly on this engine's data before the more complex version is built."
+  ],
+  "belief_updates": [
+   "No new tradeable edge this week. The only market idea, machine-forecast disagreement in crypto (W52-3), was killed. Only 4 of the broker's coins can be traded, too few for a cross-sectional ranking to have statistical power. The signal is also largely a repackaging of past-return signals that E10 already found worthless here. The engine should treat 'rank and short the outlier coin' ideas on this broker's small crypto universe as low-power by default.",
+   "Four of five cards are about measurement, not markets. This supports the existing view that the binding constraint is trading cost and honest evaluation, not a shortage of candidate signals.",
+   "The demotions of E07 (ETHUSD trend) and E08 (USDSGD trend) should now also serve as reference cases. Any new promotion gate must agree that these rules fail, with E07 judged on its post-September-2022 trades, before it is trusted on new rules.",
+   "Drift-driven false confidence (W52-4) is now an explicit, named risk in how the engine does research, not only a note in the E07 audit. Rules should be judged against nulls that share the same trend exposure, not just against zero.",
+   "Date-paired comparison (W52-5) needs no change. The engine's backtests on one shared history are already paired by date."
+  ],
+  "next_steps": [
+   {
+    "id": "2026-W52-1",
+    "why": "Cheapest informative check this week (cost 1, red team raised no fatal flaw). Run LOOT-Bets on the per-trade net R of E08 and of E07's post-September-2022 trades. Pre-register four things before seeing the data: a true worst-case loss a that covers weekend gaps, a cap b, the random draw, and an alpha of 0.01 deflated for N = 307. If the test rejects with probability 1 on either case, it disagrees with A01 and should not become a gate. If it agrees, it becomes a candidate gate and a warm-up for W42-3."
+   },
+   {
+    "id": "2026-W44-1",
+    "why": "The red team said W52-4's only transferable lesson belongs here rather than in its own slot. Fold in an explicit requirement for trend-matched and 'negative test' nulls, meaning variants we expect to fail, so the audit tests the drift mechanism that A01 found in E07."
+   },
+   {
+    "id": "2026-W42-3",
+    "why": "Highest-priority queued methods item (12.5) and the anytime-valid relative of W52-1. Sequence it after the W52-1 calibration, so we know whether betting-style tests survive this engine's dependent, drifting trade series before building the version that allows repeated checking."
+   }
+  ],
+  "gaps": [
+   "No card this week addresses trading cost, the engine's stated binding constraint. The execution card 2026-W44-2 sits in the queue at priority 3.0.",
+   "No method seen so far handles trades that are dependent and whose average changes over time. W52-1 and W52-5 both assume this away, and E07 shows it matters.",
+   "The true worst-case loss per trade for crypto CFDs, including gaps through stops, is not recorded in the cards. W52-1 cannot be run honestly without it.",
+   "The cards do not say how many trades E07 has after September 2022 or how many E08 has, so it is unknown whether W52-1 has enough data to say anything.",
+   "No card proposed an edge on the affordable FX crosses (AUDCAD, AUDNZD, EURCAD, EURGBP, USDSGD).",
+   "PBO (W52-2) is deferred because it costs more than its expected value, but it remains the only tool aimed directly at large searches like E15's 10,944 rules. If future searches get bigger, its priority should be revisited."
+  ]
+ }
+}

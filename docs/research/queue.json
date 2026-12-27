@@ -1,5 +1,5 @@
 {
- "updated": "2026-W49",
+ "updated": "2026-W52",
  "items": [
   {
    "id": "2026-W40-1",
@@ -41,6 +41,19 @@
    "why_killed": null
   },
   {
+   "id": "2026-W52-1",
+   "week": "2026-W52",
+   "status": "proposed",
+   "title": "Leave-One-Out Testing by Betting",
+   "field": "mathematics",
+   "source": "arXiv:2612.40567v1",
+   "url": "http://arxiv.org/abs/2612.40567v1",
+   "hypothesis": "This is a measurement tool, not an edge, so it proposes no tradeable rule. Testable claim: on the per-trade net R series of the demoted rules (E07 ETHUSD trend; E08 USDSGD trend), with a set to a pre-registered worst-case loss, each trade's return capped at a pre-registered b, and alpha = 0.01 deflated for N = 307, LOOT-Bets will give a rejection probability alpha\u00b7W well below 1 for E08 and for E07's post-September-2022 trades. That would agree with A01's demotions. If the test instead rejects with probability 1 on E08, or on E07 post-2022, its independence and bound assumptions are not matching this engine's data, and it should not be used as a promotion gate.",
+   "test": "Run inside the queued anytime-valid promotion slot, not as a new slot. Register the following before computing anything: a = stop distance \u00d7 the worst historical gap-through-stop multiplier on the broker's ETHUSD and USDSGD series; b = 3R cap; deflated alpha for N = 307; output = alpha\u00b7W as an e-value, with deterministic Zhu\u2013Duchi alongside.\n\n(1) Size, before looking at any real verdict. Build 20,000 synthetic trade lists at the real E07 and E08 trade counts by block-resampling their trades with dependence preserved and demeaned to 0. Add a regime case: first half +x, second half -x, average 0. Measure rejection at nominal 0.01 and 0.05, where size can actually be estimated. The tool is rejected if size exceeds nominal by more than its Monte Carlo error in either case.\n\n(2) Power. Use the same resampling shifted to +0.1R, +0.25R and +0.5R mean per trade, at the deflated alpha. Compare LOOT-Bets, ZD and block bootstrap. Adopt as a gate only if size holds and LOOT-Bets has higher power than the block bootstrap at equal size. If power at +0.25R with n \u2264 60 is below 20% for every method, record that our register makes per-trade-mean gates powerless at these sample sizes, and stop.\n\n(3) Only if the tool is adopted, compute e-values once on E07 (full, pre- and post-September 2022) and on E08. Report these as descriptive only. They cannot promote anything, because audits only demote.",
+   "priority": 4.0,
+   "why_killed": null
+  },
+  {
    "id": "2026-W44-2",
    "week": "2026-W44",
    "status": "proposed",
@@ -77,6 +90,19 @@
    "hypothesis": "Gate (out of sample, after the paper's Feb 2018 end): from Mar 2019 to Aug 2026, the monthly low-minus-high prospect-theory spot-return spread across the freely available G10 currencies against the USD is positive. Paper construction: K=60 months, alpha=0.88, lambda=2.25, gamma=0.61, delta=0.69. Tradable version: each month, hold AUDCAD, AUDNZD, EURCAD and EURGBP in the direction of the leg with lower prospect-theory value, at 0.01 lots, entered away from the 21:00 UTC rollover. Prediction: positive net return, beating 99% of random-sign monthly allocations under the same costs, and surviving doubled costs.",
    "test": "Pre-register as a history-only gate, counted in N (308). Data: FRED H.10 daily USD rates for AUD, NZD, CAD, EUR, GBP, JPY, CHF, SEK and NOK (DKK dropped as a peg), sampled on the last business day of each month from 2013-03. Signal: tk per the paper's eq. (1), K=60 monthly spot log returns, alpha=0.88, lambda=2.25, gamma=0.61, delta=0.69, with no retuning. Portfolio: each month-end, long the 3 lowest-tk currencies and short the 3 highest, equal weight, scored on next-month USD spot return. Out-of-sample window: 2018-03 to 2026-08, fixed before running. Sanity check, which does not count toward the decision: the sign over 2013-03 to 2018-02 should be positive. PASS requires all four of the following: (a) the out-of-sample mean spread is above 0; (b) it exceeds the 95th percentile of 10,000 random assignments of currencies to the long and short legs; (c) the mean is at least 0.15% a month; (d) the tk spread keeps a positive mean with t \u2265 1.5 after regressing it on two controls built the same way, using data available at each month-end: a carry tercile spread (FRED 3-month rates, on the 7 currencies that have them) and a 60-month cumulative-return reversal spread. Any failure kills the card with no further work. Step 2 runs only if all four pass. Apply the pairwise rule to AUDCAD, AUDNZD, EURCAD and EURGBP on broker D1 bars from 2018-03 onward. Use FRED-based tk ranks at month-end and enter the next broker day between 08:00 and 16:00 UTC. Charge measured spread plus actual swap. Require all of: beating the 99th percentile of a random-sign null under the same costs; surviving doubled costs; a majority of years positive; a deflated Sharpe at the running N. If everything passes except the deflated Sharpe, the rule goes only to the E16-style forward scoreboard, never to live money. Stated prior: most likely outcome is FAIL at step 1.",
    "priority": 3.0,
+   "why_killed": null
+  },
+  {
+   "id": "2026-W52-2",
+   "week": "2026-W52",
+   "status": "proposed",
+   "title": "The probability of backtest overfitting",
+   "field": "foundations",
+   "source": "doi:10.21314/jcf.2016.322",
+   "url": "https://doi.org/10.21314/jcf.2016.322",
+   "hypothesis": "There is no tradeable market hypothesis here. The only testable claim is about the engine's process: CSCV-PBO, computed only on the in-sample years, predicts which searches fail. Prediction: E15's grid (ETHUSD/BTCUSD, 2017-2022, net of measured spread) gives PBO > 0.5, and so does E10's TSMOM grid on the affordable instruments (ETHUSD, ADAUSD, BCHUSD, LTCUSD, AUDCAD, AUDNZD, EURCAD, EURGBP, USDSGD), both consistent with their observed failures. Falsified as a useful gate if these searches show PBO < 0.2 even though all their vault or out-of-sample results failed. In that case CSCV adds nothing over the sealed vault and the deflated Sharpe with N=307.",
+   "test": "Tooling check only, no trading programme slot. Pre-register: (1) Calibration. On random-sign versions of the E15 net hourly-rule matrix (ETHUSD/BTCUSD, 2017-2022, broker spread plus swap) and of each E10 family matrix, CSCV with S=16 must give a PBO median within 0.45 to 0.55 across 200 null draws. (2) Power. Plant a known edge in 1, 10 and 100 random columns: gross Sharpe 0.5 and 1.0 annualised, after costs. Record PBO, the degradation slope (in-sample versus out-of-sample Sharpe) and the probability that the out-of-sample Sharpe of the in-sample winner is below 0. The gate counts as usable only if PBO is below 0.2 and the probability of loss is below 0.3 at Sharpe 1.0 with 10 or more planted columns. (3) Application. Compute PBO, the degradation slope and the probability of loss on the in-sample years of E13, E14, E15 and each E10 family separately. Record whether all three statistics would have flagged each search before its vault. Adopt CSCV as a mandatory pre-vault screen only if steps 1 and 2 pass and the probability of loss flags every real search that later failed its vault. PBO alone is not enough, because it is rank-based and blind to uniform cost drag and to decay after the sample. Otherwise record CSCV as adding nothing beyond the deflated Sharpe at N=307 and the sealed vault.",
+   "priority": 1.0,
    "why_killed": null
   },
   {
@@ -462,6 +488,32 @@
    "why_killed": "Inapplicable to retail CFD execution and fully redundant with E10."
   },
   {
+   "id": "2026-W52-4",
+   "week": "2026-W52",
+   "status": "killed",
+   "title": "Mistaking Progress for Understanding: Exogenous Trends and the Illusion of Learning",
+   "field": "quantitative finance",
+   "source": "doi:10.1287/mnsc.2023.03419",
+   "url": "https://doi.org/10.1287/mnsc.2023.03419",
+   "hypothesis": "Nothing new to test as a trading hypothesis. The paper offers no market effect to trade on ETHUSD, ADAUSD, BCHUSD, LTCUSD or the affordable FX crosses. The only transferable lesson is a research-process one: judge candidate rules against drift-matched and 'negative test' nulls. That is already covered by the queued exposure-matched-null audit ('Indistinguishable from Chance') and the Agent Policy-Value Audit, and E07 is already demoted.",
+   "test": "No new slot is warranted. If the lesson is folded into existing audits, it costs no live slot and runs on held history. For every candidate rule, also score the inverted-signal and randomly-assigned-cue variants over the same period with the same exposure. Failure means the candidate's net Sharpe is not above the 99th percentile of those drift-matched variants. This is the same null as the queued exposure-matched audit, so it should be merged there rather than registered separately.",
+   "priority": 1.0,
+   "why_killed": "Nothing tradeable to test. The only transferable lesson, judging rules against drift- and exposure-matched nulls, duplicates the queued exposure-matched-null audit ('Indistinguishable from Chance'). A01 already applied it to E07 and demoted it. At most, add a note to that queued card; do not register a separate slot."
+  },
+  {
+   "id": "2026-W52-5",
+   "week": "2026-W52",
+   "status": "killed",
+   "title": "When Shared Inputs Prevent Heavy Tails from Slowing Model Selection: A Minimax Separation",
+   "field": "quantitative finance",
+   "source": "arXiv:2612.30107v2",
+   "url": "http://arxiv.org/abs/2612.30107v2",
+   "hypothesis": "Nothing testable here as a market effect on ETHUSD, ADAUSD, BCHUSD, LTCUSD, AUDCAD, AUDNZD, EURCAD, EURGBP or USDSGD. The paper is about how to design evaluations, not about price behaviour. Its practical lesson is to compare candidate rules by date-paired differences rather than by separately estimated tail statistics. The engine's backtests on shared broker history are already paired by date. The engine's binding constraint is trading cost, not the statistical power to tell close candidates apart, and no current candidate has an edge worth ranking.",
+   "test": "No trading test is warranted. The only methodological check would run on history alone and cost no live slot. Confirm that the random-sign null and the block bootstrap in the audit compare the candidate and the null on identical dates, using paired daily differences. Failure would be finding that any comparison resamples the candidate and the benchmark independently. That check is engineering hygiene, not a hypothesis, and it does not add to N.",
+   "priority": 1.0,
+   "why_killed": "The card contains no testable market effect, and the methodological lesson (date-paired comparison) is already how the engine's backtests and random-sign null work. Testing it cannot move the binding cost constraint and would duplicate methodology cards already queued."
+  },
+  {
    "id": "crypto-funding-3",
    "week": "crypto-funding",
    "status": "killed",
@@ -499,6 +551,19 @@
    "test": "Compute daily absolute log-returns for ETHUSD and AUDCAD using D1 broker bars from their full available history. For the test, implement the modified R/S statistic $T(n,q)$ as defined in Theorem 2, and the data-driven truncation parameter $\\hat{q}_W$ as defined in Proposition 2, using a Whittle estimator for an ARFIMA(1,d,0) model to estimate $d$. The critical value for a one-sided test (reject H0 if $T > 1.747$) is from Table 1 of the paper. \n\n1.  **Size Evaluation:** Generate 10,000 synthetic short-range dependent (SRD) time series (e.g., AR(1) processes with varying $\\phi$, or i.i.d. Gaussian sequences, similar to models M3 and M5 in the paper) of the same length as the market data. Apply the $T(n, \\hat{q}_W)$ test to each series and record the proportion of rejections. The test fails if this empirical size significantly exceeds 7% (e.g., >10%).\n2.  **Power Evaluation:** Generate 10,000 synthetic long-range dependent (LRD) time series (e.g., ARFIMA(0,d,0) processes with $d>0$, similar to model M3 in the paper) of the same length as the market data. Apply the $T(n, \\hat{q}_W)$ test to each series and record the proportion of rejections. The test fails if this empirical power is below 50%.\n3.  **Market Data Application:** Apply the $T(n, \\hat{q}_W)$ test to the actual ETHUSD and AUDCAD absolute log-returns. The test fails if the results for market data are inconsistent with other established long-memory tests (e.g., GPH, wavelet) or if the test exhibits a strong, unexplainable bias (e.g., always rejecting H0 regardless of known market conditions). This test can be run entirely on historical data.",
    "priority": 0.67,
    "why_killed": "The idea is a statistical diagnostic without a direct link to a tradeable strategy that addresses the engine's binding constraint of trading costs. The engine's history suggests that properties like long memory (trend) have not translated into sustainable profitability after costs."
+  },
+  {
+   "id": "2026-W52-3",
+   "week": "2026-W52",
+   "status": "killed",
+   "title": "Machine Forecast Disagreement in the Cryptocurrency Market",
+   "field": "quantitative finance",
+   "source": "doi:10.1017/s0022109026103408",
+   "url": "https://doi.org/10.1017/s0022109026103408",
+   "hypothesis": "Universe: broker crypto CFDs with D1 history (the 8-coin set from E06), 2018 to 2026. Signal: dispersion of 1-week-ahead return forecasts from a fixed ensemble of at least 20 heterogeneous models trained on past returns only. Trade: short the top-MFD coin among ETHUSD, ADAUSD, BCHUSD and LTCUSD for one week. Net of measured spread, and with no swap because the position is short, this will earn a mean weekly return above the 99th percentile of randomly chosen-coin weekly shorts. It will remain positive after controlling for 1-week reversal and 1-month momentum, which E10 already screened.",
+   "test": "History only; no live slot needed. (1) Pre-register the model ensemble, features, weekly rebalance at the 21:00 UTC D1 close and the 2018 to 2026 sample. (2) Compute MFD each week and form the short-top-MFD-coin series net of spread. Doubled spread is the stress case. (3) Null 1: 10,000 random-coin weekly shorts with the same costs. (4) Null 2: regress the weekly returns on E10's reversal and momentum signals and require the residual alpha to be positive. (5) Deflate the Sharpe for N=307 trials. Failure is any of: below the 99th-percentile random null; alpha that vanishes once past-return signals are controlled; fewer than most years positive; deflated Sharpe not significant. With only 4 to 8 coins the cross section is very thin, so a pass would itself need scrutiny. A null result is the expected outcome.",
+   "priority": 0.67,
+   "why_killed": "The effect is claimed to live in high limits-to-arbitrage coins the broker does not offer. On the 4 tradable large caps the cross section is too thin to have power. And MFD is mainly a repackaging of past-return signals (reversal and momentum) that E10 already found worthless here. A test cannot pass the N=307 deflation honestly, and a null teaches nothing new."
   },
   {
    "id": "regime-trend-3",
